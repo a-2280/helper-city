@@ -5,13 +5,19 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "next dev",
     "lint": "eslint"
   },
   "dependencies": {
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/vision": "^5.31.2",
     "next": "16.4.6",
+    "next-sanity": "^13.5.1",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "sanity": "^5.31.2",
+    "sass": "^1.108.2",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "babel-plugin-react-compiler": "1.0.0",
