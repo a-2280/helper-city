@@ -14,7 +14,7 @@ function Arrow({ direction, onClick }) {
     )
 }
 
-export default function Carousel({ label, className = '', pagination, children }) {
+export default function Carousel({ label, className = '', pagination, captions, children }) {
     const slides = Children.toArray(children)
     const [viewport, api] = useEmblaCarousel({ loop: true })
     const [current, setCurrent] = useState(0)
@@ -50,10 +50,11 @@ export default function Carousel({ label, className = '', pagination, children }
                     ))}
                 </div>
             </div>
-            {count > 1 && (
+            {(count > 1 || captions) && (
                 <div className='carousel-controls flex align-center gap-20'>
-                    {pagination ? (
-                        <div role='group' aria-label='Choose an image' className='flex gap-20'>
+                    {captions && <div aria-live='polite'>{captions[current]}</div>}
+                    {count > 1 && (pagination ? (
+                        <div role='group' aria-label='Choose an image' className='carousel-pages flex gap-20'>
                             {slides.map((slide, index) => {
                                 const number = String(index + 1).padStart(2, '0')
                                 return (
@@ -68,7 +69,7 @@ export default function Carousel({ label, className = '', pagination, children }
                             <Arrow direction='left' onClick={() => go(current - 1)} />
                             <Arrow direction='right' onClick={() => go(current + 1)} />
                         </>
-                    )}
+                    ))}
                 </div>
             )}
         </section>

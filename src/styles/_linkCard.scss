@@ -25,7 +25,8 @@
 
 .link-card--tile,
 .link-card--row,
-.link-card--panel {
+.link-card--panel,
+.link-card--service {
     &:hover .link-card-title {
         text-decoration: underline;
         text-underline-position: from-font;
@@ -67,5 +68,34 @@
     @media (max-width: 768px) {
         padding-block: var(--hc-space-24);
         border-bottom: 0;
+    }
+}
+
+.link-card--service {
+    padding: var(--hc-space-30);
+    border: var(--hc-rule-width) solid var(--hc-color-rule);
+    border-radius: var(--hc-radius-card);
+    text-align: center;
+    .link-card-body {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px var(--hc-space-6);
+    }
+    img {
+        order: -1;
+        width: 20px;
+        height: 20px;
+    }
+    .link-card-title {
+        line-height: 1.2;
+    }
+    .link-card-text {
+        flex-basis: 100%;
+        font: 700 12px/normal var(--hc-font-body);
+        letter-spacing: 0.01em;
+    }
+    @media (max-width: 768px) {
+        padding: var(--hc-space-24);
     }
 }

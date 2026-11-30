@@ -1,0 +1,40 @@
+/*---- ## Why Helper Styling ----*/
+
+.carousel--why {
+    .carousel-image {
+        aspect-ratio: 1668 / 860;
+        @media (max-width: 768px) {
+            aspect-ratio: 353 / 249.6;
+        }
+    }
+    .carousel-controls {
+        position: absolute;
+        right: var(--hc-space-30);
+        bottom: var(--hc-space-30);
+        width: 444px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--hc-space-30);
+        padding: var(--hc-space-30);
+        border-radius: var(--hc-radius-overlay);
+        background: var(--hc-color-surface);
+        @media (max-width: 768px) {
+            position: static;
+            width: auto;
+            margin-top: var(--hc-space-20);
+            padding: var(--hc-space-24);
+        }
+    }
+    .carousel-page {
+        width: 90px;
+    }
+    .carousel-pages {
+        @media (max-width: 768px) {
+            justify-content: space-between;
+        }
+    }
+}
+
+.why-title {
+    text-transform: none;
+}

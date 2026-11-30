@@ -1,0 +1,23 @@
+/*---- ## News Styling ----*/
+
+.news-list > li {
+    flex: 0 1 calc(411px + var(--hc-space-30) + var(--hc-rule-width));
+    padding-left: var(--hc-space-30);
+    border-left: var(--hc-rule-width) solid var(--hc-color-rule);
+    @media (max-width: 768px) {
+        flex-basis: auto;
+        padding-left: 0;
+        border-left: 0;
+    }
+}
+
+.news-image {
+    width: 212.8px;
+    max-width: 100%;
+    height: 158.9px;
+    margin: calc((260px - 158.9px) / 2) auto;
+}
+
+.news-title {
+    letter-spacing: 0;
+}

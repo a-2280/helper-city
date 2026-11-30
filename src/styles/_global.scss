@@ -146,6 +146,14 @@ body {
     align-items: center;
 }
 
+.align-start {
+    align-items: flex-start;
+}
+
+.self-center {
+    align-self: center;
+}
+
 .justify-center {
     justify-content: center;
 }
@@ -218,6 +226,10 @@ body {
     gap: var(--hc-space-60);
 }
 
+.gap-90 {
+    gap: var(--hc-space-90);
+}
+
 .col-gap-60 {
     column-gap: var(--hc-space-60);
 }
@@ -228,6 +240,10 @@ body {
 
 .pt-20 {
     padding-top: var(--hc-space-20);
+}
+
+.pt-30 {
+    padding-top: var(--hc-space-30);
 }
 
 .pt-header {

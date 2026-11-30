@@ -1,13 +1,7 @@
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 import {defineField, defineType} from 'sanity'
 
-import {titleForValue} from '../constants'
-
-const CATEGORY_OPTIONS = [
-  {title: 'Get involved', value: 'getInvolved'},
-  {title: 'Library news', value: 'library'},
-  {title: 'Community events', value: 'community'},
-]
+import {NEWS_CATEGORY_OPTIONS, titleForValue} from '../constants'
 
 export const news = defineType({
   name: 'news',
@@ -22,7 +16,7 @@ export const news = defineType({
       initialValue: () => new Date().toISOString().slice(0, 10),
       validation: (rule) => rule.required(),
     }),
-    defineField({name: 'category', type: 'string', options: {list: CATEGORY_OPTIONS}}),
+    defineField({name: 'category', type: 'string', options: {list: NEWS_CATEGORY_OPTIONS}}),
     defineField({name: 'image', type: 'imageWithAlt'}),
     defineField({name: 'description', type: 'text', rows: 3}),
     defineField({name: 'link', type: 'link'}),
@@ -32,7 +26,7 @@ export const news = defineType({
     select: {title: 'title', category: 'category', date: 'date', media: 'image'},
     prepare: ({title, category, date, media}) => ({
       title,
-      subtitle: [category && titleForValue(CATEGORY_OPTIONS, category), date]
+      subtitle: [category && titleForValue(NEWS_CATEGORY_OPTIONS, category), date]
         .filter(Boolean)
         .join(' · '),
       media,

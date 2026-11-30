@@ -5,7 +5,7 @@ import { useState } from 'react'
 import LinkCard from './linkCard'
 import SanityImage from './sanityImage'
 
-export default function CardImageSection({ heading, description, image, items = [] }) {
+export default function CardImageSection({ heading, description, image, items = [], small }) {
     const [active, setActive] = useState(0)
     if (!items.length) return null
     return (
@@ -13,10 +13,10 @@ export default function CardImageSection({ heading, description, image, items = 
             {heading && (
                 <div className='flex flex-col gap-6 rule-top pt-20 m-pt-24'>
                     <h2 className='hc-section'>{heading}</h2>
-                    {description && <p>{description}</p>}
+                    {description && <p className='hc-lead'>{description}</p>}
                 </div>
             )}
-            <div className='card-image'>
+            <div className={`card-image ${small ? 'card-image--small' : ''}`}>
                 <SanityImage image={items[active].image ?? image} sizes='(max-width: 768px) calc(100vw - 40px), min(100vw - 60px, 1668px)' className='card-image-photo' />
                 <ul className='card-image-cards'>
                     {items.map((item, index) => (

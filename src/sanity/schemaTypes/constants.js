@@ -24,6 +24,12 @@ export const SECTION_OPTIONS = [
   {title: 'Visit', value: 'visit'},
 ]
 
+export const NEWS_CATEGORY_OPTIONS = [
+  {title: 'Get involved', value: 'getInvolved'},
+  {title: 'Library news', value: 'library'},
+  {title: 'Community events', value: 'community'},
+]
+
 export const LINKABLE_TYPES = [
   'homePage',
   'servicesPage',
