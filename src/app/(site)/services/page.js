@@ -6,10 +6,18 @@ import LinkListSection from '@/components/linkListSection'
 import PageHero from '@/components/pageHero'
 import TileSection from '@/components/tileSection'
 import { sanityFetch } from '@/sanity/lib/fetch'
+import { seoMetadata } from '@/sanity/lib/metadata'
 import { SERVICES_PAGE_QUERY } from '@/sanity/lib/queries'
 
+const tags = ['servicesPage', 'siteSettings', 'service', 'paymentsPage']
+
+export async function generateMetadata() {
+    const page = await sanityFetch(SERVICES_PAGE_QUERY, tags)
+    return seoMetadata(page?.seo)
+}
+
 export default async function ServicesPage() {
-    const page = await sanityFetch(SERVICES_PAGE_QUERY, ['servicesPage', 'siteSettings', 'service', 'paymentsPage'])
+    const page = await sanityFetch(SERVICES_PAGE_QUERY, tags)
     if (!page) notFound()
     return (
         <>

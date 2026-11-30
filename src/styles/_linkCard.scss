@@ -72,6 +72,11 @@
     background: var(--hc-color-content);
     color: var(--hc-color-surface);
     backdrop-filter: blur(var(--hc-photo-backdrop-blur));
+    &.active .link-card-arrow {
+        border-radius: 50%;
+        background: var(--hc-color-surface);
+        color: var(--hc-color-content);
+    }
     &:not(.active) {
         background: color-mix(in srgb, var(--hc-color-content) 80%, transparent);
         .link-card-arrow {

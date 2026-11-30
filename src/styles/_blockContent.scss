@@ -1,0 +1,18 @@
+/*---- ## Block Content Styling ----*/
+
+.block-content {
+    ul,
+    ol {
+        padding-left: var(--hc-space-20);
+    }
+    ul {
+        list-style: disc;
+    }
+    ol {
+        list-style: decimal;
+    }
+    a {
+        text-decoration: underline;
+        text-underline-position: from-font;
+    }
+}

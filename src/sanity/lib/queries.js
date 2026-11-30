@@ -243,30 +243,25 @@ export const PAYMENTS_PAGE_QUERY = defineQuery(`*[_id == "paymentsPage"][0]{
   ${seo()}
 }`)
 
-export const SERVICE_QUERY = defineQuery(`*[_type == "service" && slug.current == $slug][0]{
-  _id,
-  _type,
-  title,
-  "slug": slug.current,
-  category,
-  icon,
-  description,
-  ${body},
-  externalLink,
-  ${contactCta},
-  ${seo()}
+const detailPath = `select(
+  _type == "service" => ["services", slug.current],
+  section == "cityInfo" => [slug.current],
+  [section, slug.current]
+)`
+
+export const DETAIL_PATHS_QUERY = defineQuery(`*[_type in ["page", "service"] && defined(slug.current)]{
+  "slug": ${detailPath}
 }`)
 
-export const PAGE_QUERY = defineQuery(`*[_type == "page" && slug.current == $slug][0]{
-  _id,
-  _type,
+export const DETAIL_QUERY = defineQuery(`*[_type in ["page", "service"] && array::join(${detailPath}, "/") == $path][0]{
   title,
-  "slug": slug.current,
-  section,
-  description,
+  "section": select(_type == "service" => "services", section),
   ${heroCopy},
   image{${image}},
-  ${actions},
+  "actions": select(
+    _type == "service" && defined(externalLink.url) => [externalLink{"_key": "externalLink", label, "linkType": "external", "external": url}],
+    actions[]{_key, ${link}}
+  ),
   ${body},
   links${linkListSection},
   ${contactCta},

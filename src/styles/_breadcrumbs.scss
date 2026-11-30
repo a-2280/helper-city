@@ -6,4 +6,8 @@
         content: '/';
         margin-inline: var(--hc-space-10);
     }
+    @media (max-width: 768px) {
+        padding: var(--hc-space-20);
+        font-size: 12px;
+    }
 }

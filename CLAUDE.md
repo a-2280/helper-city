@@ -53,6 +53,7 @@ scripts/seed/      index.js runs one file per singleton and collection; images/ 
 - Queries live only in `src/sanity/lib/queries.js`, using `defineQuery`. Pages fetch through one `sanityFetch` helper in `lib/fetch.js`.
 - Caching uses Next 16 Cache Components (`'use cache'` plus `cacheTag` by document type). A Sanity webhook calls `/api/revalidate`, which runs `revalidateTag`. Check the Next docs before writing this.
 - Fetch `siteSettings` (nav, footer, default contact CTA) once in `layout.js`.
+- **Metadata:** every page exports `generateMetadata` that runs the page's own query (same tags and params, so the cache shares it) and returns `seoMetadata(page?.seo)` from `lib/metadata.js`. The query's `seo()` fragment does the fallbacks: `seo.title` → `title`, `seo.description` → `description`, `seo.image` → the hero image.
 - **Links:** build every href with `resolveHref(doc)` in `lib/resolveHref.js`. Breadcrumbs, search and the active nav item all come from the document's `section`. Render all links through `cmsLink.js`, which uses `next/link` for internal links and `<a>` for external ones.
 - **Images:** `sanityImage.js` wraps `next/image` (`fill` + `sizes`) in an aspect-ratio container (`pos-rel ratio-… overflow`). The URL comes from `urlFor` in `lib/image.js`, `object-position` comes from the hotspot, and alt text comes from the field. `cdn.sanity.io` is listed in `images.remotePatterns`. Icons and logos are local SVGs.
 - **Rich text:** use `@portabletext/react` with a small components map in `blockContent.js`.

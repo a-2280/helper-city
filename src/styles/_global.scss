@@ -152,6 +152,14 @@ body {
     justify-content: space-between;
 }
 
+.last-odd-full > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.ratio-16-9 {
+    aspect-ratio: 16 / 9;
+}
+
 .text-center {
     text-align: center;
 }
@@ -202,6 +210,13 @@ body {
 
 .pt-20 {
     padding-top: var(--hc-space-20);
+}
+
+.pt-header {
+    padding-top: 79px;
+    @media (max-width: 768px) {
+        padding-top: 52px;
+    }
 }
 
 .py-60 {
