@@ -1,0 +1,34 @@
+/*---- ## Card Image Section Styling ----*/
+
+.card-image {
+    position: relative;
+    @media (max-width: 768px) {
+        display: flex;
+        flex-direction: column;
+        gap: var(--hc-space-20);
+    }
+}
+
+.card-image-photo {
+    aspect-ratio: 1668 / 860;
+    @media (max-width: 768px) {
+        aspect-ratio: 353 / 249.6;
+    }
+}
+
+.card-image-cards {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    gap: var(--hc-space-30);
+    padding: var(--hc-space-30);
+    > li {
+        flex: 1;
+    }
+    @media (max-width: 768px) {
+        position: static;
+        flex-direction: column;
+        gap: var(--hc-space-10);
+        padding: 0;
+    }
+}

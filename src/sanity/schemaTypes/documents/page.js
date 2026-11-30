@@ -4,7 +4,6 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 import {SECTION_OPTIONS, titleForValue} from '../constants'
 import {heroCopyFields} from '../singletons/fields'
 
-// One-off pages such as Swimming pool, Helper City Library or Mayor and City Council.
 export const page = defineType({
   name: 'page',
   title: 'Page',

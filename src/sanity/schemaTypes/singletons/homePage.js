@@ -3,7 +3,6 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 import {actionsField, landingFooterFields, landingHeaderFields} from './fields'
 
-// Title and description fill the hero's "Welcome to Helper." card.
 export const homePage = defineType({
   name: 'homePage',
   title: 'Home',

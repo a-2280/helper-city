@@ -5,7 +5,6 @@ import {ICON_OPTIONS, LINKABLE_TYPES} from '../constants'
 
 const isExternal = (parent) => parent?.linkType === 'external'
 
-// Shared by the `link` object and the rich text link annotation.
 export const linkTargetFields = [
   defineField({
     name: 'linkType',

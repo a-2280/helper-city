@@ -2,20 +2,30 @@ import Link from 'next/link'
 
 import { resolveHref } from '@/sanity/lib/resolveHref'
 
+import Icon from './icon'
+
+export const isWebLink = (link) => link?.linkType === 'external' && /^https?:/.test(link.external ?? '')
+
+export function ExternalMark() {
+    return (
+        <>
+            <span aria-hidden='true'> ↗</span>
+            <span className='visually-hidden'> (external site)</span>
+        </>
+    )
+}
+
 export default function CmsLink({ link, children, ...props }) {
-    const label = children ?? link?.label
-    if (link?.linkType === 'external') {
-        if (!link.external) return null
-        const isWeb = link.external.startsWith('http')
-        return (
-            <a href={link.external} {...props}>
-                {label}
-                {isWeb && <span aria-hidden='true'> ↗</span>}
-                {isWeb && <span className='visually-hidden'> (external site)</span>}
-            </a>
-        )
-    }
-    const href = resolveHref(link?.internal)
+    const external = link?.linkType === 'external'
+    const href = external ? link.external : resolveHref(link?.internal)
     if (!href) return null
-    return <Link href={href} {...props}>{label}</Link>
+    const content = children ?? (
+        <>
+            <Icon name={link.icon} size={20} />
+            {link.label}
+            {isWebLink(link) && <ExternalMark />}
+        </>
+    )
+    if (external) return <a href={href} {...props}>{content}</a>
+    return <Link href={href} {...props}>{content}</Link>
 }

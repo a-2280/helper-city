@@ -9,7 +9,6 @@ const CATEGORY_OPTIONS = [
   {title: 'Community events', value: 'community'},
 ]
 
-// Listing-only for now: cards link out, there is no news detail page in the design.
 export const news = defineType({
   name: 'news',
   title: 'News',

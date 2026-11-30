@@ -18,6 +18,11 @@ body {
 .hc-heading {
     font: 400 64px/1.2 var(--hc-font-editorial);
     letter-spacing: -0.06em;
+    @media (max-width: 768px) {
+        font-size: 36px;
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+    }
 }
 
 .hc-statement {
@@ -33,6 +38,10 @@ body {
 .hc-section {
     font: 400 48px/1.2 var(--hc-font-editorial);
     letter-spacing: -0.04em;
+    @media (max-width: 768px) {
+        font-size: 32px;
+        line-height: 1.1;
+    }
 }
 
 .hc-title {

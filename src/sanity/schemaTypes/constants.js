@@ -1,4 +1,3 @@
-// Icon names the frontend maps to its own SVGs (from the Figma icon set).
 export const ICON_OPTIONS = [
   {title: 'Bill / receipt', value: 'receipt'},
   {title: 'Utilities', value: 'utilities'},
@@ -17,7 +16,6 @@ export const ICON_OPTIONS = [
   {title: 'Search', value: 'search'},
 ]
 
-// Site sections: breadcrumbs, search labels and the active nav item.
 export const SECTION_OPTIONS = [
   {title: 'City information', value: 'cityInfo'},
   {title: 'Services', value: 'services'},
@@ -26,7 +24,6 @@ export const SECTION_OPTIONS = [
   {title: 'Visit', value: 'visit'},
 ]
 
-// Everything an internal link can point to: landing singletons plus routable documents.
 export const LINKABLE_TYPES = [
   'homePage',
   'servicesPage',

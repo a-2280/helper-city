@@ -3,7 +3,6 @@ import {defineField, defineType} from 'sanity'
 
 import {ICON_OPTIONS} from '../constants'
 
-// Title and text fall back to the linked document's title and description (see queries).
 export const linkCard = defineType({
   name: 'linkCard',
   title: 'Link card',

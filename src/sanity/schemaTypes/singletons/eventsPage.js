@@ -3,7 +3,6 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 import {actionsField, heroCopyFields, landingFooterFields, landingHeaderFields} from './fields'
 
-// "Community events" index, a child of Community in the breadcrumbs.
 export const eventsPage = defineType({
   name: 'eventsPage',
   title: 'Community events',

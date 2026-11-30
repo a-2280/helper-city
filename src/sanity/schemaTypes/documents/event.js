@@ -1,7 +1,6 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {defineField, defineType} from 'sanity'
 
-// Listing-only for now: cards link out, there is no event detail page in the design.
 export const event = defineType({
   name: 'event',
   title: 'Event',

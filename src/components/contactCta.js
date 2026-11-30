@@ -11,8 +11,8 @@ export default function ContactCta({ heading, text, phone, link }) {
                 {text && <p className='hc-lead'>{text}</p>}
             </div>
             <div className='flex flex-wrap justify-center gap-10 m-flex-col m-gap-6 align-center'>
-                {phone && <a href={telHref(phone)} className='button button--primary hc-button fade'>Call {phone}</a>}
-                <CmsLink link={link} className='button button--secondary hc-button fade' />
+                {phone && <a href={telHref(phone)} className='button button--primary hc-button'>Call {phone}</a>}
+                <CmsLink link={link} className='button button--secondary hc-button' />
             </div>
         </section>
     )

@@ -67,7 +67,7 @@ scripts/seed/      index.js runs one file per singleton and collection; images/ 
 - **Values:** use the exact Figma values through tokens. Unlike CB Works, don't round to 5 or 10px, because the handoff's acceptance check compares insets and radii against Figma. If a value has no token, use the Figma value and mention it.
 - Write in tree format, nest at most 2 levels, and put `@media` last. Every partial starts with a banner (`/*---- ## Name Styling ----*/`).
 - Class names: kebab-case (`link-card`), `--` for variants (`button--primary`), plain words for states (`.open`).
-- Transition only `opacity`, `transform` or `color`, with `ease`. Never use `all` or `cubic-bezier()`.
+- Transition only `opacity`, `transform`, `color`, `background-color` or `border-color`, with `ease`. Never use `all` or `cubic-bezier()`.
 - Nothing may cause horizontal scroll at 320px wide.
 ## Fonts
  

@@ -10,7 +10,6 @@ export const contactPage = defineType({
   icon: EnvelopeIcon,
   fields: [
     ...landingHeaderFields,
-    // Office name, address and phone come from Site settings.
     defineField({
       name: 'cityHall',
       title: 'City Hall card',

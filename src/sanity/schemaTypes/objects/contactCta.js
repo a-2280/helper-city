@@ -1,7 +1,6 @@
 import {CommentIcon} from '@sanity/icons/Comment'
 import {defineField, defineType} from 'sanity'
 
-// Set the default in Site settings; pages can override the heading, text or link.
 export const contactCta = defineType({
   name: 'contactCta',
   title: 'Contact CTA',

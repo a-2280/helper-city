@@ -9,7 +9,6 @@ import {servicesPage} from './servicesPage'
 import {siteSettings} from './siteSettings'
 import {visitPage} from './visitPage'
 
-// Landing pages, in site navigation order (drives the Studio "Pages" group).
 export const pageSingletons = [
   homePage,
   servicesPage,
@@ -24,5 +23,4 @@ export const pageSingletons = [
 
 export const singletonTypes = [...pageSingletons, siteSettings]
 
-// Each singleton's document ID is its type name.
 export const SINGLETON_TYPES = new Set(singletonTypes.map((type) => type.name))

@@ -1,7 +1,6 @@
 import {SearchIcon} from '@sanity/icons/Search'
 import {defineField, defineType} from 'sanity'
 
-// Optional overrides. Queries fall back to the document's title, description and image.
 export const seo = defineType({
   name: 'seo',
   title: 'SEO',

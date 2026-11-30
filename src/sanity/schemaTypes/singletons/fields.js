@@ -1,7 +1,5 @@
 import {defineArrayMember, defineField} from 'sanity'
 
-// Shared by every landing singleton: hero title + description at the top,
-// contact CTA override + SEO at the bottom.
 export const landingHeaderFields = [
   defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
   defineField({name: 'description', type: 'text', rows: 2}),

@@ -8,13 +8,22 @@
     border: var(--hc-cta-border-width) solid var(--hc-color-content);
     border-radius: var(--hc-radius-cta);
     text-align: center;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .button--primary {
     background: var(--hc-color-content);
     color: var(--hc-color-surface);
+    &:hover {
+        border-color: var(--hc-color-content-hover);
+        background: var(--hc-color-content-hover);
+    }
 }
 
 .button--secondary {
     color: var(--hc-color-content);
+    &:hover {
+        background: var(--hc-color-content);
+        color: var(--hc-color-surface);
+    }
 }

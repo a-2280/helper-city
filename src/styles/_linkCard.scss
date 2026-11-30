@@ -1,0 +1,102 @@
+/*---- ## Link Card Styling ----*/
+
+.link-card {
+    display: block;
+    height: 100%;
+}
+
+.link-card-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--hc-space-6) var(--hc-space-10);
+}
+
+.link-card-text {
+    @media (max-width: 768px) {
+        font-size: 14px;
+    }
+}
+
+.link-card-arrow {
+    grid-area: 1 / 2 / span 2;
+}
+
+.link-card--tile,
+.link-card--row {
+    &:hover .link-card-title {
+        text-decoration: underline;
+        text-underline-position: from-font;
+    }
+}
+
+.link-card--tile {
+    padding: var(--hc-space-30);
+    border-radius: var(--hc-radius-card);
+    background: var(--hc-color-surface);
+    text-align: center;
+    .link-card-body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--hc-space-60);
+    }
+    .link-card-title {
+        font-size: 48px;
+        @media (max-width: 768px) {
+            font-size: 32px;
+        }
+    }
+    @media (max-width: 768px) {
+        padding: var(--hc-space-20);
+    }
+}
+
+.link-card--row {
+    padding-block: var(--hc-space-30);
+    border-block: var(--hc-rule-width) solid var(--hc-color-rule);
+    .link-card-title {
+        @media (max-width: 768px) {
+            font-size: 24px;
+        }
+    }
+    @media (max-width: 768px) {
+        padding-block: var(--hc-space-24);
+        border-bottom: 0;
+    }
+}
+
+.link-card--banner {
+    padding: var(--hc-space-30);
+    border-radius: var(--hc-radius-card);
+    background: var(--hc-color-content);
+    color: var(--hc-color-surface);
+    backdrop-filter: blur(var(--hc-photo-backdrop-blur));
+    &:not(.active) {
+        background: color-mix(in srgb, var(--hc-color-content) 80%, transparent);
+        .link-card-arrow {
+            opacity: 0.7;
+        }
+    }
+    &:focus-visible {
+        outline-color: var(--hc-color-surface);
+        box-shadow: 0 0 0 8px var(--hc-color-content);
+    }
+    .link-card-body {
+        padding-block: var(--hc-space-20);
+        border-block: var(--hc-rule-width) solid;
+    }
+    .link-card-title {
+        @media (max-width: 768px) {
+            font-size: 16px;
+            line-height: 1.2;
+            letter-spacing: 0.01em;
+        }
+    }
+    @media (max-width: 768px) {
+        padding: var(--hc-space-24);
+        &:not(.active) {
+            background: var(--hc-color-content);
+        }
+    }
+}
