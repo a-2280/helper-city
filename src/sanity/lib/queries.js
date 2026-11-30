@@ -164,7 +164,7 @@ export const EVENTS_PAGE_QUERY = defineQuery(`*[_id == "eventsPage"][0]{
   ${actions},
   featured{
     heading,
-    items[]->{_id, title, start, end, location, description, image{${image}}, link{${link}}}
+    items[]->{_id, title, "text": description, image{${image}}, link{${link}}}
   },
   links${linkListSection},
   ${contactCta},

@@ -1,0 +1,51 @@
+/*---- ## Card Panel Styling ----*/
+
+.link-card--banner,
+.link-card--panel {
+    padding: var(--hc-space-30);
+    border-radius: var(--hc-radius-card);
+    .link-card-body {
+        padding-block: var(--hc-space-20);
+        border-block: var(--hc-rule-width) solid;
+    }
+    .link-card-title {
+        @media (max-width: 768px) {
+            font-size: 16px;
+            line-height: 1.2;
+            letter-spacing: 0.01em;
+        }
+    }
+    @media (max-width: 768px) {
+        padding: var(--hc-space-24);
+    }
+}
+
+.link-card--panel {
+    background: var(--hc-color-surface);
+}
+
+.link-card--banner {
+    background: var(--hc-color-content);
+    color: var(--hc-color-surface);
+    backdrop-filter: blur(var(--hc-photo-backdrop-blur));
+    &.active .link-card-arrow {
+        border-radius: 50%;
+        background: var(--hc-color-surface);
+        color: var(--hc-color-content);
+    }
+    &:not(.active) {
+        background: color-mix(in srgb, var(--hc-color-content) 80%, transparent);
+        .link-card-arrow {
+            opacity: 0.7;
+        }
+    }
+    &:focus-visible {
+        outline-color: var(--hc-color-surface);
+        box-shadow: 0 0 0 8px var(--hc-color-content);
+    }
+    @media (max-width: 768px) {
+        &:not(.active) {
+            background: var(--hc-color-content);
+        }
+    }
+}

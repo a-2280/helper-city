@@ -1,0 +1,22 @@
+/*---- ## Featured Events Styling ----*/
+
+.event-card {
+    gap: 40px;
+    padding: 40px;
+    border-radius: var(--hc-radius-card);
+    background: var(--hc-color-muted);
+    .link-card--row {
+        height: auto;
+        @media (max-width: 768px) {
+            border-bottom: var(--hc-rule-width) solid var(--hc-color-rule);
+        }
+    }
+    @media (max-width: 768px) {
+        padding: var(--hc-space-20);
+    }
+}
+
+.event-card-image {
+    height: 158.31px;
+    margin-block: calc((260px - 158.31px) / 2);
+}

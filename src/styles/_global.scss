@@ -156,6 +156,10 @@ body {
     grid-column: 1 / -1;
 }
 
+.first-odd-tall > :first-child:nth-last-child(odd):not(:only-child) {
+    grid-row: span 2;
+}
+
 .ratio-16-9 {
     aspect-ratio: 16 / 9;
 }
@@ -186,6 +190,10 @@ body {
 
 .gap-20 {
     gap: var(--hc-space-20);
+}
+
+.gap-14 {
+    gap: var(--hc-space-14);
 }
 
 .gap-15 {
@@ -244,6 +252,10 @@ body {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .first-odd-tall > :first-child:nth-last-child(odd):not(:only-child) {
+        grid-row: auto;
+    }
+
     .m-gap-0 {
         gap: 0;
     }
@@ -262,6 +274,10 @@ body {
 
     .m-gap-120 {
         gap: 120px;
+    }
+
+    .m-py-0 {
+        padding-block: 0;
     }
 
     .m-pt-24 {

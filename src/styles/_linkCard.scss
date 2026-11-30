@@ -13,6 +13,7 @@
 }
 
 .link-card-text {
+    grid-column: 1;
     @media (max-width: 768px) {
         font-size: 14px;
     }
@@ -23,7 +24,8 @@
 }
 
 .link-card--tile,
-.link-card--row {
+.link-card--row,
+.link-card--panel {
     &:hover .link-card-title {
         text-decoration: underline;
         text-underline-position: from-font;
@@ -39,7 +41,9 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+        justify-content: space-between;
         gap: var(--hc-space-60);
+        height: 100%;
     }
     .link-card-title {
         font-size: 48px;
@@ -63,45 +67,5 @@
     @media (max-width: 768px) {
         padding-block: var(--hc-space-24);
         border-bottom: 0;
-    }
-}
-
-.link-card--banner {
-    padding: var(--hc-space-30);
-    border-radius: var(--hc-radius-card);
-    background: var(--hc-color-content);
-    color: var(--hc-color-surface);
-    backdrop-filter: blur(var(--hc-photo-backdrop-blur));
-    &.active .link-card-arrow {
-        border-radius: 50%;
-        background: var(--hc-color-surface);
-        color: var(--hc-color-content);
-    }
-    &:not(.active) {
-        background: color-mix(in srgb, var(--hc-color-content) 80%, transparent);
-        .link-card-arrow {
-            opacity: 0.7;
-        }
-    }
-    &:focus-visible {
-        outline-color: var(--hc-color-surface);
-        box-shadow: 0 0 0 8px var(--hc-color-content);
-    }
-    .link-card-body {
-        padding-block: var(--hc-space-20);
-        border-block: var(--hc-rule-width) solid;
-    }
-    .link-card-title {
-        @media (max-width: 768px) {
-            font-size: 16px;
-            line-height: 1.2;
-            letter-spacing: 0.01em;
-        }
-    }
-    @media (max-width: 768px) {
-        padding: var(--hc-space-24);
-        &:not(.active) {
-            background: var(--hc-color-content);
-        }
     }
 }
