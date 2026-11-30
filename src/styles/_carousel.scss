@@ -31,6 +31,10 @@
     &::after {
         content: '';
         border-bottom: var(--hc-rule-width) solid transparent;
+        transition: border-color 0.2s ease;
+    }
+    &:hover::after {
+        border-bottom-color: color-mix(in srgb, currentColor 50%, transparent);
     }
     &[aria-current]::after {
         border-bottom-color: currentColor;
