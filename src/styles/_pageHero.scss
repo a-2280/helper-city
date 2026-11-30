@@ -63,3 +63,17 @@
         }
     }
 }
+
+.page-hero--compact {
+    .page-hero-copy {
+        gap: var(--hc-space-6);
+        @media (max-width: 768px) {
+            gap: var(--hc-space-12);
+        }
+    }
+    .hc-display {
+        font-size: 64px;
+        line-height: 1.04;
+        letter-spacing: -0.05em;
+    }
+}

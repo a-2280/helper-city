@@ -192,12 +192,20 @@ body {
     gap: var(--hc-space-20);
 }
 
+.gap-12 {
+    gap: var(--hc-space-12);
+}
+
 .gap-14 {
     gap: var(--hc-space-14);
 }
 
 .gap-15 {
     gap: 15px;
+}
+
+.gap-24 {
+    gap: var(--hc-space-24);
 }
 
 .gap-30 {
