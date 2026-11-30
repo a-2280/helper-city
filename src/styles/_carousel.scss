@@ -28,15 +28,12 @@
     flex-direction: column;
     gap: var(--hc-space-6);
     width: 90px;
-    opacity: 0.96;
-    transition: opacity 0.2s ease;
     &::after {
         content: '';
-        border-bottom: var(--hc-rule-width) solid;
+        border-bottom: var(--hc-rule-width) solid transparent;
     }
-    &:hover,
-    &[aria-current] {
-        opacity: 1;
+    &[aria-current]::after {
+        border-bottom-color: currentColor;
     }
     @media (max-width: 768px) {
         width: 44px;
