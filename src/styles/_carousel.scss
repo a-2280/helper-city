@@ -28,7 +28,7 @@
     flex-direction: column;
     gap: var(--hc-space-6);
     width: 90px;
-    opacity: 0.3;
+    opacity: 0.96;
     transition: opacity 0.2s ease;
     &::after {
         content: '';
@@ -59,9 +59,12 @@
         right: var(--hc-space-30);
         bottom: var(--hc-space-30);
         padding: var(--hc-space-20);
+        border-radius: var(--hc-radius-card);
+        background: color-mix(in srgb, var(--hc-color-content) 80%, transparent);
+        backdrop-filter: blur(var(--hc-photo-backdrop-blur));
         @media (max-width: 768px) {
             top: 62px;
-            right: 0;
+            right: var(--hc-space-20);
             bottom: auto;
         }
     }
