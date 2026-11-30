@@ -7,6 +7,7 @@ import {link} from './link'
 import {linkCard} from './linkCard'
 import {linkListSection} from './linkListSection'
 import {seo} from './seo'
+import {simpleBlockContent} from './simpleBlockContent'
 import {tileSection} from './tileSection'
 
 export const objectTypes = [
@@ -19,5 +20,6 @@ export const objectTypes = [
   linkCard,
   linkListSection,
   seo,
+  simpleBlockContent,
   tileSection,
 ]

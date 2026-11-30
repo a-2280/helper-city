@@ -8,7 +8,7 @@ export const callout = defineType({
   icon: BulbOutlineIcon,
   fields: [
     defineField({name: 'heading', type: 'string'}),
-    defineField({name: 'text', type: 'blockContent'}),
+    defineField({name: 'text', type: 'simpleBlockContent'}),
     defineField({name: 'actions', type: 'array', of: [defineArrayMember({type: 'link'})]}),
     defineField({name: 'footnoteLink', title: 'Footnote link', type: 'link'}),
   ],

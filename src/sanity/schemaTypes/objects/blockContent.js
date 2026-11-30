@@ -4,6 +4,22 @@ import {defineArrayMember, defineType} from 'sanity'
 
 import {linkTargetFields} from './link'
 
+export const marks = {
+  decorators: [
+    {title: 'Strong', value: 'strong'},
+    {title: 'Emphasis', value: 'em'},
+  ],
+  annotations: [
+    defineArrayMember({
+      name: 'textLink',
+      title: 'Link',
+      type: 'object',
+      icon: LinkIcon,
+      fields: linkTargetFields,
+    }),
+  ],
+}
+
 export const blockContent = defineType({
   name: 'blockContent',
   title: 'Body',
@@ -22,21 +38,7 @@ export const blockContent = defineType({
         {title: 'Bullet', value: 'bullet'},
         {title: 'Numbered', value: 'number'},
       ],
-      marks: {
-        decorators: [
-          {title: 'Strong', value: 'strong'},
-          {title: 'Emphasis', value: 'em'},
-        ],
-        annotations: [
-          defineArrayMember({
-            name: 'textLink',
-            title: 'Link',
-            type: 'object',
-            icon: LinkIcon,
-            fields: linkTargetFields,
-          }),
-        ],
-      },
+      marks,
     }),
     defineArrayMember({type: 'imageWithAlt'}),
   ],
