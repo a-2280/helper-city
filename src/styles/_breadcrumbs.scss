@@ -1,0 +1,9 @@
+/*---- ## Breadcrumbs Styling ----*/
+
+.breadcrumbs {
+    padding: var(--hc-space-20) var(--hc-space-30);
+    li + li::before {
+        content: '/';
+        margin-inline: var(--hc-space-10);
+    }
+}

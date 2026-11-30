@@ -1,0 +1,20 @@
+/*---- ## Button Styling ----*/
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--hc-space-12) 18px;
+    border: var(--hc-cta-border-width) solid var(--hc-color-content);
+    border-radius: var(--hc-radius-cta);
+    text-align: center;
+}
+
+.button--primary {
+    background: var(--hc-color-content);
+    color: var(--hc-color-surface);
+}
+
+.button--secondary {
+    color: var(--hc-color-content);
+}

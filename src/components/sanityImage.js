@@ -1,0 +1,13 @@
+import Image from 'next/image'
+
+import { urlFor } from '@/sanity/lib/image'
+
+export default function SanityImage({ image, sizes, className = '', preload, decorative }) {
+    if (!image?.asset) return null
+    const position = image.hotspot && `${image.hotspot.x * 100}% ${image.hotspot.y * 100}%`
+    return (
+        <div className={`pos-rel overflow ${className}`}>
+            <Image src={urlFor(image).url()} alt={decorative ? '' : (image.alt ?? '')} fill sizes={sizes} preload={preload} style={{ objectFit: 'cover', objectPosition: position }} />
+        </div>
+    )
+}

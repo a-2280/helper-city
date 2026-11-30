@@ -1,0 +1,49 @@
+/*---- ## Page Hero Styling ----*/
+
+.page-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 81.72px;
+    > * {
+        position: relative;
+    }
+    @media (max-width: 768px) {
+        justify-content: flex-end;
+        text-align: center;
+    }
+}
+
+.page-hero--image {
+    aspect-ratio: 1728 / 1051.64;
+    color: var(--hc-color-surface);
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(to bottom, rgb(0 0 0 / 0) 57.67%, rgb(0 0 0 / 0.29) 86.77%);
+    }
+    @media (max-width: 768px) {
+        aspect-ratio: auto;
+        min-height: 794px;
+    }
+}
+
+.page-hero > .page-hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+
+.page-hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hc-space-12);
+    padding: var(--hc-space-60);
+    @media (max-width: 768px) {
+        padding: var(--hc-space-60) var(--hc-space-30);
+    }
+}

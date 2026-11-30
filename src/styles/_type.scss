@@ -1,0 +1,79 @@
+/*---- ## Type Styling ----*/
+
+body {
+    --hc-font-editorial: var(--font-montagu-slab), serif;
+    --hc-font-utility: var(--font-instrument-sans), sans-serif;
+}
+
+.hc-display {
+    font: 400 96px/1.1 var(--hc-font-editorial);
+    letter-spacing: -0.06em;
+    @media (max-width: 768px) {
+        font-size: 64px;
+        line-height: 1.04;
+        letter-spacing: -0.05em;
+    }
+}
+
+.hc-heading {
+    font: 400 64px/1.2 var(--hc-font-editorial);
+    letter-spacing: -0.06em;
+}
+
+.hc-statement {
+    font: 400 64px/1.04 var(--hc-font-editorial);
+    letter-spacing: -0.05em;
+    @media (max-width: 768px) {
+        font-size: 36px;
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+    }
+}
+
+.hc-section {
+    font: 400 48px/1.2 var(--hc-font-editorial);
+    letter-spacing: -0.04em;
+}
+
+.hc-title {
+    font: 400 32px/1.1 var(--hc-font-editorial);
+    letter-spacing: -0.04em;
+}
+
+.hc-banner-title {
+    font: 500 20px/1.1 var(--hc-font-editorial);
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.hc-body {
+    font: 700 16px/1.2 var(--hc-font-body);
+}
+
+.hc-lead {
+    font: 700 20px/1.2 var(--hc-font-body);
+    @media (max-width: 768px) {
+        font-size: 16px;
+    }
+}
+
+.hc-small {
+    font: 700 14px/1.2 var(--hc-font-body);
+}
+
+.hc-eyebrow {
+    font: 700 12px/1.5 var(--hc-font-body);
+    letter-spacing: 0.02em;
+}
+
+.hc-button {
+    font: 500 16px/normal var(--hc-font-editorial);
+}
+
+.hc-button--compact {
+    font-size: 14px;
+}
+
+.hc-search-input {
+    font: 500 16px/normal var(--hc-font-utility);
+}

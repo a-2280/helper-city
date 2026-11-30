@@ -1,0 +1,44 @@
+/*---- ## Tokens Styling ----*/
+
+:root {
+    --hc-color-page: #fbf6ea;
+    --hc-color-surface: #fffcf7;
+    --hc-color-content: #8f3626;
+    --hc-color-brand: #8f3626;
+    --hc-color-rule: #8f3626;
+    --hc-color-muted: #f7efd8;
+    --hc-color-accent: #9c3900;
+    --hc-color-mark: #8c352b;
+    --hc-color-notice: #e06822;
+    --hc-color-yellow-observed: #ffd87e;
+    --hc-color-search-field: #fcfbf9;
+    --hc-color-placeholder-observed: #d5c4ba;
+    --hc-overlay-photo: #9c390040;
+    --hc-overlay-gallery: #9c390033;
+    --hc-color-inverse-rule: #fffcf780;
+    --hc-font-editorial: "Montagu Slab", serif;
+    --hc-font-body: "FOSS Modern", sans-serif;
+    --hc-font-utility: "Instrument Sans", sans-serif;
+}
+
+:root {
+    --hc-space-6: 6px;
+    --hc-space-10: 10px;
+    --hc-space-12: 12px;
+    --hc-space-14: 14px;
+    --hc-space-20: 20px;
+    --hc-space-24: 24px;
+    --hc-space-30: 30px;
+    --hc-space-60: 60px;
+    --hc-space-90: 90px;
+    --hc-container-wide: 1668px;
+    --hc-container-focus: 1108px;
+    --hc-gutter-desktop: 30px;
+    --hc-radius-nav: 4px;
+    --hc-radius-card: 10px;
+    --hc-radius-overlay: 20px;
+    --hc-radius-cta: 47px;
+    --hc-rule-width: 1.6px;
+    --hc-cta-border-width: 1.4px;
+    --hc-photo-backdrop-blur: 40px;
+}

@@ -1,0 +1,114 @@
+/*---- ## Header Styling ----*/
+
+.header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 10;
+    padding: var(--hc-space-14);
+    color: var(--hc-color-surface);
+    :focus-visible {
+        outline-color: var(--hc-color-surface);
+    }
+    @media (max-width: 768px) {
+        padding: var(--hc-space-10);
+    }
+}
+
+.header-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    padding: 3px var(--hc-space-14);
+    border-radius: var(--hc-radius-nav);
+    background: var(--hc-color-brand);
+    backdrop-filter: blur(20px);
+    @media (max-width: 1000px) {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+}
+
+.header-wordmark {
+    justify-self: start;
+    font-size: 30px;
+    line-height: normal;
+    letter-spacing: -0.03em;
+    @media (max-width: 1000px) {
+        font-size: 24px;
+        letter-spacing: -0.02em;
+    }
+}
+
+.header-toggle {
+    display: none;
+    min-height: 44px;
+    margin-block: -4px;
+    font-size: 14px;
+    @media (max-width: 1000px) {
+        display: block;
+    }
+}
+
+.header-menu {
+    display: grid;
+    grid-column: 2 / 4;
+    grid-template-columns: subgrid;
+    align-items: center;
+    @media (max-width: 1000px) {
+        display: none;
+        width: 100%;
+        padding: var(--hc-space-90) 0 11px;
+        &.open {
+            display: block;
+        }
+    }
+}
+
+.header-links {
+    display: flex;
+    align-items: center;
+    gap: var(--hc-space-20);
+    &:last-child {
+        justify-self: end;
+        @media (max-width: 1000px) {
+            justify-self: auto;
+        }
+    }
+    @media (max-width: 1000px) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+}
+
+.header-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    &[aria-current] {
+        text-decoration: underline;
+        text-underline-position: from-font;
+    }
+    @media (max-width: 1000px) {
+        min-height: 0;
+        font-size: 30px;
+        line-height: normal;
+        letter-spacing: -0.03em;
+    }
+}
+
+.header-pay {
+    display: inline-block;
+    padding: 6px 12px 8px;
+    border: var(--hc-rule-width) solid var(--hc-color-surface);
+    border-radius: 16px;
+    font: 700 14px/normal var(--hc-font-utility);
+    @media (max-width: 1000px) {
+        display: block;
+        margin-top: var(--hc-space-90);
+        border-radius: var(--hc-radius-overlay);
+        font: 700 20px/1.2 var(--hc-font-body);
+        text-align: center;
+    }
+}
