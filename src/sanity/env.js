@@ -17,3 +17,5 @@ function assertValue(value, errorMessage) {
   }
   return value
 }
+
+export const siteUrl = process.env.SITE_URL || 'http://localhost:3000'

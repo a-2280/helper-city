@@ -66,11 +66,11 @@ const contactCta = `
   }
 `
 
-const seo = (imageField = 'image') => `
+const seo = (imageField = 'image', titleField = 'title') => `
   "seo": {
-    "title": coalesce(seo.title, title),
+    "title": coalesce(seo.title, ${titleField}),
     "description": coalesce(seo.description, description, ${settings}.seo.description),
-    "image": coalesce(seo.image, ${imageField}, ${settings}.seo.image){${image}}
+    "image": coalesce(seo.image, ${imageField}, ${settings}.seo.image, *[_id == "homePage"][0].heroSlides[0]){${image}}
   }
 `
 
@@ -125,7 +125,7 @@ export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
   },
   explore${cardImageSection},
   ${contactCta},
-  ${seo('heroSlides[0]')}
+  ${seo('heroSlides[0]', `${settings}.siteTitle`)}
 }`)
 
 export const SERVICES_PAGE_QUERY = defineQuery(`*[_id == "servicesPage"][0]{
@@ -251,6 +251,11 @@ const detailPath = `select(
   section == "cityInfo" => [slug.current],
   [section, slug.current]
 )`
+
+export const SITEMAP_QUERY = defineQuery(`*[
+  _type in ["homePage", "servicesPage", "governmentPage", "communityPage", "eventsPage", "visitPage", "contactPage", "paymentsPage"]
+  || (_type in ["page", "service"] && defined(slug.current))
+]{_type, "slug": slug.current, section, _updatedAt}`)
 
 export const DETAIL_PATHS_QUERY = defineQuery(`*[_type in ["page", "service"] && defined(slug.current)]{
   "slug": ${detailPath}

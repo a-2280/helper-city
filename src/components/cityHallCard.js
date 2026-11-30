@@ -7,7 +7,7 @@ export default function CityHallCard({ name, address, phone, image, link }) {
     if (!name) return null
     return (
         <section className='city-hall hc-wide'>
-            <SanityImage image={image} sizes='(max-width: 768px) calc(100vw - 40px), min(100vw - 60px, 1668px)' className='city-hall-image' />
+            <SanityImage image={image} sizes='(max-width: 768px) calc(100vw - 40px), min(100vw - 60px, 1668px)' className='city-hall-image' preload />
             <div className='city-hall-card flex flex-col gap-30 m-text-center'>
                 <div className='flex flex-col gap-6'>
                     <h2 className='city-hall-name hc-section'>{name}</h2>

@@ -13,7 +13,8 @@ const settingsTags = ['siteSettings', ...LINKABLE_TYPES]
 
 export async function generateMetadata() {
     const settings = await sanityFetch(SITE_SETTINGS_QUERY, settingsTags)
-    return { title: settings?.seo?.title ?? settings?.siteTitle, description: settings?.seo?.description }
+    const siteTitle = settings?.seo?.title ?? settings?.siteTitle
+    return { title: { template: `%s | ${siteTitle}`, default: siteTitle }, description: settings?.seo?.description }
 }
 
 export default async function SiteLayout({ children }) {
