@@ -1,0 +1,36 @@
+/*---- ## Home Alert Styling ----*/
+
+.home-alert {
+    max-width: 257px;
+    min-height: 230px;
+    gap: 36px;
+    padding: var(--hc-space-30);
+    background: var(--hc-color-notice);
+    @media (max-width: 768px) {
+        max-width: 233px;
+        min-height: 0;
+        padding: var(--hc-space-20);
+    }
+}
+
+.home-alert--yellow {
+    --ink: var(--hc-color-mark);
+    --ink-reverse: var(--hc-color-surface);
+    background: var(--hc-color-alert-yellow);
+}
+
+.home-alert-title {
+    font: 400 24px/1.1 var(--hc-font-editorial);
+    letter-spacing: -0.04em;
+    @media (max-width: 768px) {
+        font-weight: 500;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+    }
+}
+
+.home-alert-text {
+    @media (max-width: 768px) {
+        font-size: 12px;
+    }
+}

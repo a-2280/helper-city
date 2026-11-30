@@ -1,0 +1,68 @@
+/*---- ## Carousel Styling ----*/
+
+.carousel {
+    position: relative;
+}
+
+.carousel-viewport,
+.carousel-track {
+    height: 100%;
+}
+
+.carousel-track {
+    touch-action: pan-y pinch-zoom;
+}
+
+.carousel-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+}
+
+.carousel-arrow {
+    border-radius: 50%;
+    backdrop-filter: blur(20px);
+}
+
+.carousel-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hc-space-6);
+    width: 90px;
+    opacity: 0.3;
+    transition: opacity 0.2s ease;
+    &::after {
+        content: '';
+        border-bottom: var(--hc-rule-width) solid;
+    }
+    &:hover,
+    &[aria-current] {
+        opacity: 1;
+    }
+    @media (max-width: 768px) {
+        width: 44px;
+    }
+}
+
+.carousel--hero {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    color: var(--hc-color-surface);
+    :focus-visible {
+        outline-color: var(--hc-color-surface);
+    }
+    .carousel-image {
+        height: 100%;
+    }
+    .carousel-controls {
+        position: absolute;
+        right: var(--hc-space-30);
+        bottom: var(--hc-space-30);
+        padding: var(--hc-space-20);
+        @media (max-width: 768px) {
+            top: 62px;
+            right: 0;
+            bottom: auto;
+        }
+    }
+}

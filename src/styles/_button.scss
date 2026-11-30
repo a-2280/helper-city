@@ -37,3 +37,30 @@
     background: var(--hc-color-surface);
     color: var(--hc-color-content);
 }
+
+.button--compact {
+    min-height: 34px;
+    padding: 6.4px 12.4px;
+    border-width: var(--hc-rule-width);
+    line-height: 18px;
+    white-space: nowrap;
+}
+
+.button--fill {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--ink-reverse);
+    &:hover {
+        background: transparent;
+        color: var(--ink);
+    }
+}
+
+.button--outline {
+    border-color: var(--ink);
+    color: var(--ink);
+    &:hover {
+        background: var(--ink);
+        color: var(--ink-reverse);
+    }
+}

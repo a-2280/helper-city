@@ -1,0 +1,88 @@
+/*---- ## Home Hero Styling ----*/
+
+.home-hero {
+    position: relative;
+    isolation: isolate;
+    justify-content: flex-end;
+    aspect-ratio: 1728 / 1051.64;
+    @media (max-width: 768px) {
+        aspect-ratio: auto;
+        min-height: 794px;
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: rgb(27 27 27 / 0.06);
+            pointer-events: none;
+        }
+    }
+}
+
+.home-hero-cards {
+    align-self: flex-start;
+    align-items: flex-start;
+    padding: var(--hc-space-30);
+    @media (max-width: 768px) {
+        align-self: stretch;
+        padding: var(--hc-space-20);
+    }
+}
+
+.home-card {
+    --ink: var(--hc-color-surface);
+    --ink-reverse: var(--hc-color-mark);
+    border-radius: var(--hc-radius-overlay);
+    color: var(--ink);
+    backdrop-filter: blur(20px);
+    :focus-visible {
+        outline-color: var(--ink);
+    }
+}
+
+.home-welcome {
+    padding: var(--hc-space-10);
+    background: color-mix(in srgb, var(--hc-color-brand) 25%, transparent);
+    @media (max-width: 768px) {
+        align-self: stretch;
+        padding: var(--hc-space-20);
+    }
+}
+
+.home-welcome-art {
+    flex: 0 0 182.6px;
+    padding: 7.76px;
+    border-radius: var(--hc-radius-card);
+    background: var(--hc-color-surface);
+}
+
+.home-welcome-art-image {
+    height: 100%;
+}
+
+.home-welcome-copy {
+    min-width: 349px;
+    gap: 36px;
+    padding: var(--hc-space-10) var(--hc-space-30) 15px var(--hc-space-10);
+    @media (max-width: 768px) {
+        min-width: 0;
+        gap: var(--hc-space-24);
+        padding: 0;
+    }
+}
+
+.home-welcome-title {
+    line-height: normal;
+    @media (max-width: 768px) {
+        font-size: 24px;
+        line-height: 1.1;
+    }
+}
+
+.home-welcome-text {
+    max-width: 265.736px;
+    @media (max-width: 768px) {
+        max-width: 274.615px;
+        font-size: 14px;
+    }
+}

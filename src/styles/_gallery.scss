@@ -1,0 +1,43 @@
+/*---- ## Gallery Styling ----*/
+
+.carousel--gallery {
+    overflow-x: clip;
+    .carousel-slide {
+        flex-basis: calc(1104.95 / 1728 * 100%);
+        margin-right: calc(160 / 1728 * 100%);
+        @media (max-width: 768px) {
+            flex-basis: calc(295.54 / 393 * 100%);
+            margin-right: var(--hc-space-30);
+        }
+    }
+    .carousel-image {
+        aspect-ratio: 1104.95 / 690.6;
+        transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .before .carousel-image,
+    .after .carousel-image {
+        opacity: 0.2;
+        transform: scale(calc(412 / 1104.95));
+        @media (max-width: 768px) {
+            transform: scale(calc(245.31 / 295.54));
+        }
+    }
+    .before .carousel-image {
+        transform-origin: right center;
+    }
+    .after .carousel-image {
+        transform-origin: left center;
+    }
+    .carousel-controls {
+        position: absolute;
+        inset: 0 max(var(--hc-gutter-desktop), (100% - var(--hc-container-wide)) / 2);
+        justify-content: space-between;
+        pointer-events: none;
+        @media (max-width: 768px) {
+            inset: 0 calc((100% - 295.54 / 393 * 100%) / 4 - 17px);
+        }
+    }
+    .carousel-arrow {
+        pointer-events: auto;
+    }
+}
