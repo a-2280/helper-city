@@ -268,12 +268,32 @@ body {
         gap: var(--hc-space-10);
     }
 
+    .m-gap-12 {
+        gap: var(--hc-space-12);
+    }
+
+    .m-gap-14 {
+        gap: var(--hc-space-14);
+    }
+
     .m-gap-24 {
         gap: var(--hc-space-24);
     }
 
+    .m-gap-30 {
+        gap: var(--hc-space-30);
+    }
+
+    .m-gap-60 {
+        gap: var(--hc-space-60);
+    }
+
     .m-gap-120 {
         gap: 120px;
+    }
+
+    .m-text-center {
+        text-align: center;
     }
 
     .m-py-0 {

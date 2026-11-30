@@ -1,0 +1,32 @@
+import { notFound } from 'next/navigation'
+
+import Callout from '@/components/callout'
+import CityHallCard from '@/components/cityHallCard'
+import ContactCta from '@/components/contactCta'
+import LinkListSection from '@/components/linkListSection'
+import PageHero from '@/components/pageHero'
+import { sanityFetch } from '@/sanity/lib/fetch'
+import { seoMetadata } from '@/sanity/lib/metadata'
+import { CONTACT_PAGE_QUERY } from '@/sanity/lib/queries'
+
+const tags = ['contactPage', 'siteSettings', 'page', 'service']
+
+export async function generateMetadata() {
+    const page = await sanityFetch(CONTACT_PAGE_QUERY, tags)
+    return seoMetadata(page?.seo)
+}
+
+export default async function ContactPage() {
+    const page = await sanityFetch(CONTACT_PAGE_QUERY, tags)
+    if (!page) notFound()
+    return (
+        <>
+            <PageHero title={page.title} intro={page.description} current={page.title} />
+            <CityHallCard {...page.cityHall} />
+            <LinkListSection {...page.startHere} />
+            <Callout {...page.meeting} layout='plain' />
+            <Callout {...page.emergency} layout='split' />
+            <ContactCta {...page.contactCta} />
+        </>
+    )
+}

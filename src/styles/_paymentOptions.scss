@@ -1,0 +1,32 @@
+/*---- ## Payment Options Styling ----*/
+
+.payment-heading,
+.payment-text {
+    color: var(--hc-color-accent);
+    @media (max-width: 768px) {
+        color: var(--hc-color-content);
+    }
+}
+
+.payment-option {
+    padding: var(--hc-space-60);
+    border-radius: var(--hc-radius-card);
+    background: var(--hc-color-surface);
+    @media (max-width: 768px) {
+        padding: var(--hc-space-30);
+    }
+}
+
+.payment-title {
+    font-size: 36px;
+    @media (max-width: 768px) {
+        font-size: 32px;
+    }
+}
+
+.payment-text {
+    max-width: 260px;
+    @media (max-width: 768px) {
+        max-width: none;
+    }
+}

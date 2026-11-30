@@ -1,6 +1,7 @@
 import {CreditCardIcon} from '@sanity/icons/CreditCard'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+import {ICON_OPTIONS} from '../constants'
 import {landingFooterFields, landingHeaderFields} from './fields'
 
 export const paymentsPage = defineType({
@@ -29,6 +30,7 @@ export const paymentsPage = defineType({
             }),
             defineField({name: 'title', type: 'string'}),
             defineField({name: 'text', type: 'text', rows: 2}),
+            defineField({name: 'icon', type: 'string', options: {list: ICON_OPTIONS}}),
             defineField({name: 'buttonLabel', title: 'Button label', type: 'string'}),
             defineField({name: 'helpLink', title: 'Help link', type: 'link'}),
             defineField({name: 'note', type: 'string'}),

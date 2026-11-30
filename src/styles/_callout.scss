@@ -1,6 +1,6 @@
 /*---- ## Callout Styling ----*/
 
-.callout {
+.callout--panel {
     width: calc(100% - 60px);
     max-width: 1386px;
     margin-inline: auto;
@@ -16,11 +16,17 @@
 .callout-text {
     max-width: 608px;
     padding-bottom: var(--hc-space-12);
+    @media (max-width: 768px) {
+        padding-bottom: 0;
+    }
 }
 
 .callout-actions {
     width: 100%;
     max-width: var(--hc-container-focus);
+    > ul {
+        width: 100%;
+    }
 }
 
 .callout-action {
@@ -35,5 +41,40 @@
     @media (max-width: 768px) {
         min-height: 0;
         padding: var(--hc-space-20);
+    }
+}
+
+.callout--split {
+    padding: var(--hc-space-90);
+    border-radius: var(--hc-radius-card);
+    background: var(--hc-color-brand);
+    color: var(--hc-color-surface);
+    .button {
+        white-space: nowrap;
+    }
+    @media (max-width: 768px) {
+        align-items: stretch;
+        padding: var(--hc-space-30);
+        font-size: 14px;
+    }
+}
+
+.callout-heading {
+    flex: 0 1 590px;
+    padding-top: var(--hc-space-30);
+    border-top: var(--hc-rule-width) solid;
+    @media (max-width: 768px) {
+        flex: none;
+        padding-top: var(--hc-space-24);
+        font-size: 48px;
+        line-height: 1.1;
+        letter-spacing: -0.06em;
+    }
+}
+
+.callout-body {
+    width: min-content;
+    @media (max-width: 768px) {
+        width: auto;
     }
 }

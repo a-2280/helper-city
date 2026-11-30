@@ -1,4 +1,4 @@
-import { card, external, gettingToKnow, keyed } from './helpers'
+import { card, external, gettingToKnow, keyed, textBlock } from './helpers'
 
 export default async function visitPage(img) {
     return [
@@ -21,7 +21,7 @@ export default async function visitPage(img) {
             },
             planVisit: {
                 heading: 'Plan your visit',
-                text: 'Find road and train information, check opening hours, and contact the places you want to visit.',
+                text: textBlock('Find road and train information, check opening hours, and contact the places you want to visit.'),
                 actions: keyed([external('Find places to eat', 'eat'), external('Find somewhere to stay', 'stay'), external('Explore Carbon County', 'search')]),
                 footnoteLink: external('Visitor information'),
             },

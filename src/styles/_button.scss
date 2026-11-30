@@ -31,3 +31,9 @@
         color: var(--hc-color-surface);
     }
 }
+
+.button--inverse {
+    border-color: var(--hc-color-surface);
+    background: var(--hc-color-surface);
+    color: var(--hc-color-content);
+}

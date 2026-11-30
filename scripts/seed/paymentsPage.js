@@ -13,6 +13,7 @@ export default async function paymentsPage() {
                     _type: 'paymentOption',
                     service: ref('service-utilities'),
                     title: 'Pay a utility bill',
+                    icon: 'receipt',
                     text: 'Helper uses Xpress Bill Pay for online utility payments.',
                     buttonLabel: 'Open Xpress Bill Pay',
                     helpLink: link('service-utilities', 'Utility and billing help'),

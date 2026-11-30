@@ -40,19 +40,19 @@ const cardImageSection = `{
   items[]{${linkCard}}
 }`
 
-const callout = `{
-  heading,
-  text,
-  ${actions},
-  footnoteLink{${link}}
-}`
-
-const body = `body[]{
+const portableText = (field) => `${field}[]{
   ...,
   markDefs[]{
     ...,
     _type == "textLink" => {"internal": internal->{_type, title, "slug": slug.current, section}}
   }
+}`
+
+const callout = `{
+  heading,
+  ${portableText('text')},
+  ${actions},
+  footnoteLink{${link}}
 }`
 
 const settings = `*[_id == "siteSettings"][0]`
@@ -232,10 +232,13 @@ export const PAYMENTS_PAGE_QUERY = defineQuery(`*[_id == "paymentsPage"][0]{
   options[]{
     _key,
     "title": coalesce(title, service->title),
-    "icon": service->icon,
+    "icon": coalesce(icon, service->icon),
     "text": coalesce(text, service->description),
-    "buttonLabel": coalesce(buttonLabel, service->externalLink.label),
-    "url": service->externalLink.url,
+    "button": select(defined(service->externalLink.url) => {
+      "label": coalesce(buttonLabel, service->externalLink.label),
+      "linkType": "external",
+      "external": service->externalLink.url
+    }),
     helpLink{${link}},
     note
   },
@@ -262,7 +265,7 @@ export const DETAIL_QUERY = defineQuery(`*[_type in ["page", "service"] && array
     _type == "service" && defined(externalLink.url) => [externalLink{"_key": "externalLink", label, "linkType": "external", "external": url}],
     actions[]{_key, ${link}}
   ),
-  ${body},
+  ${portableText('body')},
   links${linkListSection},
   ${contactCta},
   ${seo()}

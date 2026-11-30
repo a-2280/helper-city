@@ -22,10 +22,10 @@ const components = {
     },
 }
 
-export default function BlockContent({ value }) {
+export default function BlockContent({ value, className = 'hc-focused flex flex-col gap-20' }) {
     if (!value?.length) return null
     return (
-        <div className='block-content hc-focused flex flex-col gap-20'>
+        <div className={`block-content ${className}`}>
             <PortableText value={value} components={components} />
         </div>
     )

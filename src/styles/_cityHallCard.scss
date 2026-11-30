@@ -1,0 +1,52 @@
+/*---- ## City Hall Card Styling ----*/
+
+.city-hall {
+    display: grid;
+    > * {
+        grid-area: 1 / 1;
+    }
+    @media (max-width: 768px) {
+        gap: var(--hc-space-20);
+        > * {
+            grid-area: auto;
+        }
+    }
+}
+
+.city-hall-image {
+    aspect-ratio: 1668 / 860;
+    @media (max-width: 768px) {
+        aspect-ratio: 353 / 249.6;
+    }
+}
+
+.city-hall-card {
+    z-index: 1;
+    align-self: end;
+    justify-self: start;
+    margin: var(--hc-space-30);
+    padding: var(--hc-space-30);
+    border-radius: var(--hc-radius-overlay);
+    background: var(--hc-color-surface);
+    @media (max-width: 768px) {
+        justify-self: stretch;
+        margin: 0;
+        padding: var(--hc-space-24);
+    }
+}
+
+.city-hall-name {
+    line-height: 1.1;
+    letter-spacing: -0.06em;
+    @media (max-width: 768px) {
+        font-size: 36px;
+        letter-spacing: -0.04em;
+    }
+}
+
+.city-hall-actions {
+    padding: var(--hc-space-10);
+    @media (max-width: 768px) {
+        padding: 0;
+    }
+}

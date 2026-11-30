@@ -52,3 +52,11 @@ export const gettingToKnow = {
         card('page-about-helper', { text: 'The river, railroads, and life in the city today.' }),
     ]),
 }
+
+export const textBlock = (text, link) => {
+    const index = link ? text.indexOf(link.text) : -1
+    const linked = index >= 0
+    const spans = linked ? [{ text: text.slice(0, index) }, { text: link.text, marks: ['link'] }, { text: text.slice(index + link.text.length) }] : [{ text }]
+    const markDefs = linked ? [{ _key: 'link', _type: 'textLink', linkType: 'external', external: link.href }] : []
+    return keyed([{ _type: 'block', style: 'normal', markDefs, children: keyed(spans.map((span) => ({ _type: 'span', marks: [], ...span }))) }])
+}

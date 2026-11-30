@@ -1,4 +1,6 @@
-import { card, external, keyed, link } from './helpers'
+import { card, external, keyed, link, textBlock } from './helpers'
+
+const priceDispatch = { text: '435-637-0890', href: 'tel:4356370890' }
 
 export default async function contactPage(img) {
     return [
@@ -27,12 +29,12 @@ export default async function contactPage(img) {
             },
             meeting: {
                 heading: 'Coming to a meeting?',
-                text: 'Check that meeting’s notice for the venue. The meeting space and City Hall may have different addresses.',
+                text: textBlock('Check that meeting’s notice for the venue. The meeting space and City Hall may have different addresses.'),
                 actions: keyed([link('page-meetings-agendas-and-minutes', 'Find your meeting')]),
             },
             emergency: {
                 heading: 'For an emergency, call 911',
-                text: 'Public safety. For an emergency, call 911. For non-emergency police response, call Price Dispatch at 435-637-0890.',
+                text: textBlock('Public safety. For an emergency, call 911. For non-emergency police response, call Price Dispatch at 435-637-0890.', priceDispatch),
                 actions: keyed([link('service-public-safety', 'Public safety contacts')]),
             },
             contactCta: { text: 'Need a hand finding the right person?' },
