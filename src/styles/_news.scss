@@ -1,8 +1,8 @@
 /*---- ## News Styling ----*/
 
 .news-list > li {
-    flex: 0 1 calc(411px + var(--hc-space-30) + var(--hc-rule-width));
-    padding-left: calc(var(--hc-space-30) + var(--hc-rule-width));
+    flex: 0 1 calc(411px + var(--hc-space-30));
+    padding-left: var(--hc-space-30);
     background: linear-gradient(currentColor 0 0) left / var(--hc-rule-width) 100% no-repeat;
     @media (max-width: 768px) {
         flex-basis: auto;

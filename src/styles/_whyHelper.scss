@@ -31,10 +31,12 @@
     .carousel-pages {
         @media (max-width: 768px) {
             justify-content: space-between;
+            gap: var(--hc-space-10);
         }
     }
 }
 
 .why-title {
+    letter-spacing: -0.02em;
     text-transform: none;
 }

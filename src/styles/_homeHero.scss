@@ -22,7 +22,7 @@
 .home-hero-cards {
     align-self: flex-start;
     align-items: flex-start;
-    padding: var(--hc-space-30);
+    padding: var(--hc-space-30) var(--hc-space-30) 33.2px;
     @media (max-width: 768px) {
         align-self: stretch;
         padding: var(--hc-space-20);
@@ -50,8 +50,8 @@
 }
 
 .home-welcome-art {
-    flex: 0 0 182.6px;
-    padding: 7.76px;
+    flex: 0 0 184px;
+    padding: calc((184px - 167.07px) / 2);
     border-radius: var(--hc-radius-card);
     background: var(--hc-color-surface);
 }

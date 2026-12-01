@@ -82,6 +82,9 @@
         flex-wrap: wrap;
         justify-content: center;
         gap: 4px var(--hc-space-6);
+        @media (max-width: 768px) {
+            gap: var(--hc-space-6);
+        }
     }
     img {
         order: -1;
@@ -93,7 +96,7 @@
     }
     .link-card-text {
         flex-basis: 100%;
-        font: 700 12px/normal var(--hc-font-body);
+        font: 700 12px/normal var(--hc-font-utility);
         letter-spacing: 0.01em;
     }
     @media (max-width: 768px) {

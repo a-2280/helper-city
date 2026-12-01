@@ -5,7 +5,7 @@ import SanityImage from './sanityImage'
 function Actions({ actions = [] }) {
     if (!actions.length) return null
     return (
-        <div className='flex gap-10 m-gap-6'>
+        <div className='flex flex-wrap gap-10 m-gap-6'>
             {actions.map((action, index) => <CmsLink key={action._key} link={action} className={`button button--compact button--${index ? 'outline' : 'fill'} hc-button hc-button--compact hit-area`} />)}
         </div>
     )

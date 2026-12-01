@@ -31,6 +31,7 @@
 
 .home-alert-text {
     @media (max-width: 768px) {
-        font-size: 12px;
+        font: 700 12px/normal var(--hc-font-utility);
+        letter-spacing: 0.01em;
     }
 }
