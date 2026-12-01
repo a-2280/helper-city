@@ -8,10 +8,18 @@ body {
 .hc-display {
     font: 400 96px/1 var(--hc-font-editorial);
     letter-spacing: -0.06em;
+    hyphens: auto;
     @media (max-width: 768px) {
         font-size: 64px;
         line-height: 1.04;
         letter-spacing: -0.05em;
+    }
+}
+
+.hc-display--loose {
+    line-height: 1.1;
+    @media (max-width: 768px) {
+        line-height: 1.04;
     }
 }
 
@@ -41,6 +49,13 @@ body {
     @media (max-width: 768px) {
         font-size: 32px;
         letter-spacing: -0.04em;
+    }
+}
+
+.hc-section--loose {
+    line-height: 1.2;
+    @media (max-width: 768px) {
+        line-height: 1.1;
     }
 }
 

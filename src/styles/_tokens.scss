@@ -38,6 +38,8 @@
     --hc-radius-overlay: 20px;
     --hc-radius-cta: 47px;
     --hc-rule-width: 1.6px;
+    --hc-rule-top: linear-gradient(currentColor 0 0) top / 100% var(--hc-rule-width) no-repeat;
+    --hc-rule-bottom: linear-gradient(currentColor 0 0) bottom / 100% var(--hc-rule-width) no-repeat;
     --hc-cta-border-width: 1.4px;
     --hc-photo-backdrop-blur: 20px;
 }

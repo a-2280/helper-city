@@ -36,6 +36,7 @@
 
 .search-results .link-card--row {
     @media (max-width: 768px) {
-        border-bottom: var(--hc-rule-width) solid var(--hc-color-rule);
+        padding-bottom: calc(var(--hc-space-24) + var(--hc-rule-width));
+        background: var(--hc-rule-top), var(--hc-rule-bottom);
     }
 }

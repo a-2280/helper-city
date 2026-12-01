@@ -61,11 +61,11 @@
 
 .callout-heading {
     flex: 0 1 590px;
-    padding-top: var(--hc-space-30);
-    border-top: var(--hc-rule-width) solid;
+    padding-top: calc(var(--hc-space-30) + var(--hc-rule-width));
+    background: var(--hc-rule-top);
     @media (max-width: 768px) {
         flex: none;
-        padding-top: var(--hc-space-24);
+        padding-top: calc(var(--hc-space-24) + var(--hc-rule-width));
         font-size: 48px;
         line-height: 1.1;
         letter-spacing: -0.06em;

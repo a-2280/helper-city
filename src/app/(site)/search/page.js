@@ -1,5 +1,3 @@
-import { notFound } from 'next/navigation'
-
 import ContactCta from '@/components/contactCta'
 import PageHero from '@/components/pageHero'
 import SearchForm from '@/components/searchForm'
@@ -8,6 +6,8 @@ import { sanityFetch } from '@/sanity/lib/fetch'
 import { seoMetadata } from '@/sanity/lib/metadata'
 import { SEARCH_PAGE_QUERY } from '@/sanity/lib/queries'
 import { LINKABLE_TYPES } from '@/sanity/schemaTypes/constants'
+
+import NotFound from '../not-found'
 
 const tags = ['siteSettings', ...LINKABLE_TYPES]
 
@@ -20,7 +20,7 @@ export async function generateMetadata() {
 
 export default async function SearchPage({ searchParams }) {
     const page = await sanityFetch(SEARCH_PAGE_QUERY, tags)
-    if (!page) notFound()
+    if (!page) return <NotFound />
     const { q = '', section = '' } = await searchParams
     return (
         <>

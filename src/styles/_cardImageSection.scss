@@ -33,6 +33,27 @@
     }
 }
 
-.card-image--small .link-card-text {
-    font-size: 14px;
+.card-image--large .link-card-body {
+    padding-block: var(--hc-space-20);
+    @media (max-width: 768px) {
+        padding-block: calc(var(--hc-space-20) + var(--hc-rule-width));
+    }
+}
+
+.card-image--small {
+    .link-card-body {
+        grid-template-columns: minmax(0, max-content) auto;
+        column-gap: var(--hc-space-20);
+        @media (max-width: 768px) {
+            grid-template-columns: minmax(0, 244px) auto;
+            column-gap: var(--hc-space-10);
+        }
+    }
+    .link-card-text {
+        font-size: 14px;
+    }
+}
+
+.card-image--top .card-image-cards {
+    inset: 0 0 auto;
 }

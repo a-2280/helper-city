@@ -1,5 +1,3 @@
-import { notFound } from 'next/navigation'
-
 import Callout from '@/components/callout'
 import CardImageSection from '@/components/cardImageSection'
 import ContactCta from '@/components/contactCta'
@@ -8,6 +6,8 @@ import PageHero from '@/components/pageHero'
 import { sanityFetch } from '@/sanity/lib/fetch'
 import { seoMetadata } from '@/sanity/lib/metadata'
 import { VISIT_PAGE_QUERY } from '@/sanity/lib/queries'
+
+import NotFound from '../not-found'
 
 const tags = ['visitPage', 'siteSettings', 'page', 'eventsPage']
 
@@ -18,7 +18,7 @@ export async function generateMetadata() {
 
 export default async function VisitPage() {
     const page = await sanityFetch(VISIT_PAGE_QUERY, tags)
-    if (!page) notFound()
+    if (!page) return <NotFound />
     return (
         <>
             <PageHero title={page.title} intro={page.description} section='visit' />

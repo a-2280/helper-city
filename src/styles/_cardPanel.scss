@@ -5,14 +5,22 @@
     padding: var(--hc-space-30);
     border-radius: var(--hc-radius-card);
     .link-card-body {
-        padding-block: var(--hc-space-20);
-        border-block: var(--hc-rule-width) solid;
+        padding-block: calc(var(--hc-space-20) + var(--hc-rule-width));
+        background: var(--hc-rule-top), var(--hc-rule-bottom);
+        @media (max-width: 768px) {
+            grid-template-columns: minmax(0, 244px) auto;
+        }
     }
     .link-card-title {
         @media (max-width: 768px) {
             font-size: 16px;
             line-height: 1.2;
             letter-spacing: 0.01em;
+        }
+    }
+    .link-card-text {
+        @media (max-width: 768px) {
+            font: 700 14px/normal var(--hc-font-utility);
         }
     }
     @media (max-width: 768px) {
@@ -49,9 +57,6 @@
     @media (max-width: 768px) {
         &:not(.active) {
             background: var(--hc-color-content);
-        }
-        .link-card-text {
-            font: 700 14px/normal var(--hc-font-utility);
         }
     }
 }

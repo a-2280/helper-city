@@ -1,5 +1,3 @@
-import { notFound } from 'next/navigation'
-
 import CardImageSection from '@/components/cardImageSection'
 import ContactCta from '@/components/contactCta'
 import Gallery from '@/components/gallery'
@@ -13,6 +11,8 @@ import { seoMetadata } from '@/sanity/lib/metadata'
 import { HOME_PAGE_QUERY } from '@/sanity/lib/queries'
 import { LINKABLE_TYPES } from '@/sanity/schemaTypes/constants'
 
+import NotFound from './not-found'
+
 const tags = ['siteSettings', 'news', ...LINKABLE_TYPES]
 
 export async function generateMetadata() {
@@ -22,7 +22,7 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
     const page = await sanityFetch(HOME_PAGE_QUERY, tags)
-    if (!page) notFound()
+    if (!page) return <NotFound />
     return (
         <>
             <HomeHero title={page.title} description={page.description} slides={page.heroSlides} alert={page.alert} welcome={page.welcome} />

@@ -25,14 +25,16 @@
     width: 90px;
     &::after {
         content: '';
-        border-bottom: var(--hc-rule-width) solid transparent;
-        transition: border-color 0.2s ease;
+        height: var(--hc-rule-width);
+        background: var(--hc-rule-top);
+        opacity: 0;
+        transition: opacity 0.2s ease;
     }
     &:hover::after {
-        border-bottom-color: color-mix(in srgb, currentColor 50%, transparent);
+        opacity: 0.5;
     }
     &[aria-current]::after {
-        border-bottom-color: currentColor;
+        opacity: 1;
     }
     @media (max-width: 768px) {
         width: 44px;

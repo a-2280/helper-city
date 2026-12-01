@@ -262,7 +262,7 @@ body {
 }
 
 .rule-top {
-    border-top: var(--hc-rule-width) solid var(--hc-color-rule);
+    background: var(--hc-rule-top);
 }
 
 @media (max-width: 768px) {
@@ -335,6 +335,7 @@ body {
     }
 
     .m-rule-bottom {
-        border-bottom: var(--hc-rule-width) solid var(--hc-color-rule);
+        padding-bottom: var(--hc-rule-width);
+        background: var(--hc-rule-bottom);
     }
 }

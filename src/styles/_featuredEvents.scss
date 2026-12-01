@@ -1,5 +1,9 @@
 /*---- ## Featured Events Styling ----*/
 
+.featured-events .hc-section {
+    letter-spacing: -0.04em;
+}
+
 .event-card {
     gap: 40px;
     padding: 40px;
@@ -8,11 +12,17 @@
     .link-card--row {
         height: auto;
         @media (max-width: 768px) {
-            border-bottom: var(--hc-rule-width) solid var(--hc-color-rule);
+            padding-bottom: calc(var(--hc-space-24) + var(--hc-rule-width));
+            background: var(--hc-rule-top), var(--hc-rule-bottom);
+        }
+    }
+    .link-card-title {
+        @media (max-width: 768px) {
+            font-size: 36px;
         }
     }
     @media (max-width: 768px) {
-        padding: var(--hc-space-20);
+        padding: var(--hc-space-30);
     }
 }
 
