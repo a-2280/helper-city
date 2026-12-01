@@ -59,6 +59,7 @@ scripts/seed/      index.js runs one file per singleton and collection; images/ 
 - **Rich text:** use `@portabletext/react` with a small components map in `blockContent.js`.
 - **Empty fields:** when an optional field is empty, render nothing. Never crash on `null`.
 - **Schema:** keep the existing model. If a design needs a new field, add it to the schema in the same task and say so. Field titles are plain English for city staff, with no descriptions.
+- Unknown slugs return `<NotFound />` from the page instead of calling `notFound()`, because `notFound()` server-renders an empty body under Next 16 (with or without Cache Components). Recheck this when upgrading Next.
 ## SCSS
  
 - `src/styles/site.scss` is a list of `@use` lines, imported once in `src/app/layout.js`. When you add a partial, add its `@use` line.
