@@ -21,7 +21,7 @@
     padding: 3px var(--hc-space-14);
     border-radius: var(--hc-radius-nav);
     background: var(--hc-color-brand);
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(var(--hc-photo-backdrop-blur));
     @media (max-width: 1000px) {
         display: flex;
         flex-wrap: wrap;
@@ -44,7 +44,6 @@
     display: none;
     min-height: 44px;
     margin-block: -4px;
-    font-size: 14px;
     @media (max-width: 1000px) {
         display: block;
     }
@@ -95,15 +94,17 @@
         font-size: 30px;
         line-height: normal;
         letter-spacing: -0.03em;
+        &[aria-current] {
+            text-decoration: none;
+        }
     }
 }
 
 .header-pay {
     display: inline-block;
-    padding: 6px 12px 8px;
+    padding: calc(var(--hc-space-6) - var(--hc-rule-width)) calc(var(--hc-space-12) - var(--hc-rule-width)) calc(8px - var(--hc-rule-width));
     border: var(--hc-rule-width) solid var(--hc-color-surface);
     border-radius: 16px;
-    font: 700 14px/normal var(--hc-font-utility);
     @media (max-width: 1000px) {
         display: block;
         margin-top: var(--hc-space-90);

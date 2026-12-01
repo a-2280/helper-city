@@ -28,6 +28,9 @@
     background: var(--hc-color-content);
     color: var(--hc-color-surface);
     backdrop-filter: blur(var(--hc-photo-backdrop-blur));
+    .link-card-arrow rect {
+        fill: currentColor;
+    }
     &.active .link-card-arrow {
         border-radius: 50%;
         background: var(--hc-color-surface);
@@ -46,6 +49,9 @@
     @media (max-width: 768px) {
         &:not(.active) {
             background: var(--hc-color-content);
+        }
+        .link-card-text {
+            font: 700 14px/normal var(--hc-font-utility);
         }
     }
 }

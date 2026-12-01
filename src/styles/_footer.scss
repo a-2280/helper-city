@@ -12,6 +12,7 @@
 }
 
 .footer-logo {
+    align-self: flex-start;
     width: 257px;
     height: auto;
     @media (max-width: 768px) {
@@ -25,7 +26,7 @@
     align-content: start;
     gap: var(--hc-space-30);
     @media (max-width: 768px) {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0, 326px);
         gap: var(--hc-space-24);
     }
 }
@@ -38,15 +39,8 @@
     border-top: var(--hc-rule-width) solid var(--hc-color-rule);
 }
 
-.footer-place {
-    font: 400 36px/1.1 var(--hc-font-editorial);
-    letter-spacing: -0.04em;
-}
-
 .footer-contact {
     gap: var(--hc-space-20);
-    font: 500 16px/1.2 var(--hc-font-editorial);
-    text-transform: uppercase;
     address {
         font-style: normal;
         white-space: pre-line;

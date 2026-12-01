@@ -56,12 +56,6 @@
             padding: 120px var(--hc-space-20) 0;
         }
     }
-    .hc-display {
-        line-height: 1;
-        @media (max-width: 768px) {
-            line-height: 1.04;
-        }
-    }
 }
 
 .page-hero--compact {

@@ -21,6 +21,9 @@
 
 .link-card-arrow {
     grid-area: 1 / 2 / span 2;
+    rect {
+        fill: var(--hc-color-accent);
+    }
 }
 
 .link-card--tile,
@@ -46,12 +49,6 @@
         gap: var(--hc-space-60);
         height: 100%;
     }
-    .link-card-title {
-        font-size: 48px;
-        @media (max-width: 768px) {
-            font-size: 32px;
-        }
-    }
     @media (max-width: 768px) {
         padding: var(--hc-space-20);
     }
@@ -60,9 +57,9 @@
 .link-card--row {
     padding-block: var(--hc-space-30);
     border-block: var(--hc-rule-width) solid var(--hc-color-rule);
-    .link-card-title {
+    .link-card-text {
         @media (max-width: 768px) {
-            font-size: 24px;
+            font: 700 14px/normal var(--hc-font-utility);
         }
     }
     @media (max-width: 768px) {

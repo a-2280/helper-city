@@ -21,7 +21,7 @@ export default function CardImageSection({ heading, description, image, items = 
                 <ul className='card-image-cards'>
                     {items.map((item, index) => (
                         <li key={item._key}>
-                            <LinkCard card={item} className={`link-card--banner ${index === active ? 'active' : ''}`} titleClass='hc-banner-title' arrow onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} />
+                            <LinkCard card={item} className={`link-card--banner ${index === active ? 'active' : ''}`} titleClass={small ? 'hc-caps' : 'hc-banner-title'} arrow onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} />
                         </li>
                     ))}
                 </ul>

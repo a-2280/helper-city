@@ -13,6 +13,7 @@ This is the City of Helper, Utah's public website. The design is by Stasia Lutov
   - **Clean Pages for Dev** (`174:27341`): every page, at desktop (1728px) and iPhone size. These frames win for every visual value: colour, size, spacing, line-height, letter-spacing, radius and border.
   - **Design System** (`145:6226`), especially **04 Developer handoff** (`158:4122`). Use it only for what the frames don't show: states, focus and accessibility.
 - If frames disagree, each page's own desktop frame wins on desktop and its mobile frame wins on mobile.
+- If a frame uses a detached copy that differs from the component library (`158:3563`), follow the component.
 - Read the Figma node with the Figma MCP before you build from it. Don't build from memory or from another page.
 - Next 16 changed some APIs. Read `node_modules/next/dist/docs` before writing routing, caching or metadata code, as AGENTS.md says.
 ## Principles (non-negotiable)
@@ -94,7 +95,10 @@ These are deliberate. Never change them to match Figma.
  
 - Semantic `<h1>`–`<h3>` headings.
 - Text links and cards underline on hover, instead of the 70% fade.
+- Buttons darken or fill on hover, instead of the 70% fade, which fails contrast.
 - Inactive photo cards get an 80% rust backing (`--hc-color-content` at 80%), not Figma's 25%.
+- Inactive photo-card text stays full colour and 16px, not Figma's 50% and 14px. This keeps contrast, and nothing changes size when a card becomes active.
+- The active photo card's arrow is a solid paper circle with a rust arrow, not Figma's translucent one. It's a second cue besides the 100% vs 80% backing.
 - The search placeholder is accent-coloured (`--hc-color-accent`), not Figma's stone.
 - The hero page numbers sit on a rust panel (`--hc-color-content` at 80%). Only the hero has it.
 - The Why Helper page numbers sit on the paper caption card at full strength. Only the rule marks the current one, with no fade on the others.

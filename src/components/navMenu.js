@@ -28,14 +28,14 @@ export default function NavMenu({ mainNav = [], utilityNav = [], navButton }) {
 
     return (
         <>
-            <button ref={toggle} type='button' className='header-toggle hit-area' aria-expanded={open} aria-controls='site-menu' onClick={() => setOpen(!open)}>
+            <button ref={toggle} type='button' className='header-toggle hc-small hit-area' aria-expanded={open} aria-controls='site-menu' onClick={() => setOpen(!open)}>
                 {open ? 'Close' : 'Menu'}
             </button>
             <nav id='site-menu' aria-label='Main' className={`header-menu ${open ? 'open' : ''}`} onKeyDown={onKeyDown} onClickCapture={(event) => event.target.closest('a') && setOpen(false)}>
                 <ul className='header-links'>{links(mainNav)}</ul>
                 <ul className='header-links'>
                     {links(utilityNav)}
-                    <li><CmsLink link={navButton} className='header-pay hit-area fade' /></li>
+                    <li><CmsLink link={navButton} className='header-pay hc-utility hit-area fade' /></li>
                 </ul>
             </nav>
         </>

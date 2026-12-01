@@ -6,6 +6,8 @@ import Icon from './icon'
 
 export const isWebLink = (link) => link?.linkType === 'external' && /^https?:/.test(link.external ?? '')
 
+export const linkHref = (link) => (link?.linkType === 'external' ? link.external : resolveHref(link?.internal))
+
 export function ExternalMark() {
     return (
         <>
@@ -16,8 +18,7 @@ export function ExternalMark() {
 }
 
 export default function CmsLink({ link, children, ...props }) {
-    const external = link?.linkType === 'external'
-    const href = external ? link.external : resolveHref(link?.internal)
+    const href = linkHref(link)
     if (!href) return null
     const content = children ?? (
         <>
@@ -26,6 +27,6 @@ export default function CmsLink({ link, children, ...props }) {
             {isWebLink(link) && <ExternalMark />}
         </>
     )
-    if (external) return <a href={href} {...props}>{content}</a>
+    if (link.linkType === 'external') return <a href={href} {...props}>{content}</a>
     return <Link href={href} {...props}>{content}</Link>
 }
