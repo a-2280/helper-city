@@ -11,9 +11,9 @@ export default function LinkListSection({ heading, items = [], layout = 'grid' }
     if (!items.length) return null
     return (
         <section className={`hc-focused flex flex-col gap-30 ${section}`}>
-            {heading && <h2 className='hc-lead text-center'>{heading}</h2>}
+            {heading && <h2 className='hc-lead text-center fade--in' data-sal>{heading}</h2>}
             <ul className={`grid ${list}`}>
-                {items.map((item) => <li key={item._key}><LinkCard card={item} className={card} titleClass={title} arrow /></li>)}
+                {items.map((item) => <li key={item._key} className='fade--in delay-100' data-sal><LinkCard card={item} className={card} titleClass={title} arrow /></li>)}
             </ul>
         </section>
     )

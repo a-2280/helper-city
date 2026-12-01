@@ -1,0 +1,27 @@
+/*---- ## Motion Styling ----*/
+
+.page-fade {
+    animation: page-fade 0.65s ease;
+}
+
+@keyframes page-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+.sal-ready .fade--in {
+    opacity: 0;
+    transition: opacity 0.65s ease 0.2s;
+    &.sal-animate {
+        opacity: 1;
+    }
+    &:focus-within {
+        opacity: 1;
+        transition: none;
+    }
+}
+
+.sal-ready .delay-100 {
+    transition-delay: 0.4s;
+}

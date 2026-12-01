@@ -12,7 +12,7 @@ export default function Callout({ heading, text, actions = [], footnoteLink, lay
     if (!heading) return null
     return (
         <section className={`flex ${styles.section}`}>
-            <h2 className={styles.heading}>{heading}</h2>
+            <h2 className={`${styles.heading} fade--in`} data-sal>{heading}</h2>
             <div className={`flex flex-col ${styles.body}`}>
                 <BlockContent value={text} className={styles.text} />
                 <div className='callout-actions flex flex-col align-center gap-30'>

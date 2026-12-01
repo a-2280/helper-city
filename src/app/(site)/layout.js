@@ -2,6 +2,8 @@ import { Inter, Montagu_Slab } from 'next/font/google'
 
 import Footer from '@/components/footer'
 import Header from '@/components/header'
+import Reveal from '@/components/reveal'
+import SmoothScroll from '@/components/smoothScroll'
 import { sanityFetch } from '@/sanity/lib/fetch'
 import { SITE_SETTINGS_QUERY } from '@/sanity/lib/queries'
 import { LINKABLE_TYPES } from '@/sanity/schemaTypes/constants'
@@ -22,9 +24,11 @@ export default async function SiteLayout({ children }) {
     return (
         <html lang='en' className={`${montagu.variable} ${inter.variable}`}>
             <body>
+                <SmoothScroll />
+                <Reveal />
                 <a href='#main' className='skip-link hc-button'>Skip to content</a>
                 <Header {...settings} />
-                <main id='main' className='flex flex-col gap-180 pb-180 m-gap-120 m-pb-120'>{children}</main>
+                <main id='main' className='pb-180 m-pb-120'>{children}</main>
                 <Footer footer={settings?.footer} contact={settings?.contact} />
             </body>
         </html>

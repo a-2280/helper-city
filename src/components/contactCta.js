@@ -6,7 +6,7 @@ export default function ContactCta({ heading, text, phone, link }) {
     if (!heading) return null
     return (
         <section className='hc-focused flex flex-col align-center gap-30 py-60 m-py-0 text-center'>
-            <div className='flex flex-col gap-10'>
+            <div className='flex flex-col gap-10 fade--in' data-sal>
                 <h2 className='hc-statement'>{heading}</h2>
                 {text && <p className='hc-lead'>{text}</p>}
             </div>

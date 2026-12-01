@@ -11,12 +11,12 @@ export default function CardImageSection({ heading, description, image, items = 
     return (
         <section className='hc-wide flex flex-col gap-60'>
             {heading && (
-                <div className='flex flex-col gap-6 rule-top pt-20 m-pt-24'>
+                <div className='flex flex-col gap-6 rule-top pt-20 m-pt-24 fade--in' data-sal>
                     <h2 className={`hc-section ${looseHeading ? 'hc-section--loose' : ''}`}>{heading}</h2>
                     {description && <p className='hc-lead'>{description}</p>}
                 </div>
             )}
-            <div className={`card-image card-image--${small ? 'small' : 'large'} ${top ? 'card-image--top' : ''}`}>
+            <div className={`card-image card-image--${small ? 'small' : 'large'} ${top ? 'card-image--top' : ''} fade--in delay-100`} data-sal>
                 <SanityImage image={items[active].image ?? image} sizes='(max-width: 768px) calc(100vw - 40px), min(100vw - 60px, 1668px)' className='card-image-photo' />
                 <ul className='card-image-cards'>
                     {items.map((item, index) => (

@@ -5,7 +5,7 @@ import SanityImage from './sanityImage'
 
 const components = {
     block: {
-        h2: ({ children }) => <h2 className='hc-section'>{children}</h2>,
+        h2: ({ children }) => <h2 className='hc-section fade--in' data-sal>{children}</h2>,
         h3: ({ children }) => <h3 className='hc-title'>{children}</h3>,
         blockquote: ({ children }) => <blockquote className='hc-lead'>{children}</blockquote>,
     },
@@ -18,7 +18,11 @@ const components = {
         ),
     },
     types: {
-        imageWithAlt: ({ value }) => <SanityImage image={value} sizes='(max-width: 768px) calc(100vw - 40px), 1108px' className='ratio-16-9' />,
+        imageWithAlt: ({ value }) => (
+            <div className='fade--in' data-sal>
+                <SanityImage image={value} sizes='(max-width: 768px) calc(100vw - 40px), 1108px' className='ratio-16-9' />
+            </div>
+        ),
     },
 }
 

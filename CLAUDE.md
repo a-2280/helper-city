@@ -114,8 +114,10 @@ These are deliberate. Never change them to match Figma.
  
 - Every page has the CB Works set: Lenis smooth scroll, a page fade and sal reveals. Hover and focus transitions are done in CSS.
 - **Lenis:** `ReactLenis root` goes in the `(site)` layout only, never the Studio. The skip link, anchor links and keyboard scrolling must still work with it.
+  Under `prefers-reduced-motion` Lenis isn't mounted at all, because its own reduced-motion option still takes over the mouse wheel.
 - **Page fade:** 650ms `ease` on opacity.
 - **Reveals:** `className='fade--in' data-sal`, with `delay-100` to stagger.
+  A reveal that contains focus shows immediately (`:focus-within`), so a focus ring is never hidden while it waits to fade in.
 - All of it turns off under `prefers-reduced-motion`.
 - Content stays visible with JavaScript off. Hide elements only once sal has initialised.
 - **Carousels** (the Home hero, the gallery and "Why Helper") use Swiper (`swiper/react`) with the Navigation, Pagination, Keyboard and A11y modules, and no autoplay. Use Embla only for autoplay or smooth-scrolling strips.
