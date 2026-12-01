@@ -1,4 +1,4 @@
-import { Instrument_Sans, Montagu_Slab } from 'next/font/google'
+import { Inter, Montagu_Slab } from 'next/font/google'
 
 import Footer from '@/components/footer'
 import Header from '@/components/header'
@@ -7,8 +7,8 @@ import { SITE_SETTINGS_QUERY } from '@/sanity/lib/queries'
 import { LINKABLE_TYPES } from '@/sanity/schemaTypes/constants'
 import '@/styles/site.scss'
 
-const montagu = Montagu_Slab({ subsets: ['latin'], variable: '--font-montagu-slab' })
-const instrument = Instrument_Sans({ subsets: ['latin'], variable: '--font-instrument-sans' })
+const montagu = Montagu_Slab({ subsets: ['latin'], axes: ['opsz'], variable: '--font-montagu-slab' })
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const settingsTags = ['siteSettings', ...LINKABLE_TYPES]
 
 export async function generateMetadata() {
@@ -20,7 +20,7 @@ export async function generateMetadata() {
 export default async function SiteLayout({ children }) {
     const settings = await sanityFetch(SITE_SETTINGS_QUERY, settingsTags)
     return (
-        <html lang='en' className={`${montagu.variable} ${instrument.variable}`}>
+        <html lang='en' className={`${montagu.variable} ${inter.variable}`}>
             <body>
                 <a href='#main' className='skip-link hc-button'>Skip to content</a>
                 <Header {...settings} />
