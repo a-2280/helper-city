@@ -21,7 +21,9 @@ export default async function PaymentsPage() {
         <>
             <PageHero title={page.title} intro={page.description} section='services' current={page.title} />
             <PaymentOptions heading={page.heading} options={page.options} />
-            <ContactCta {...page.contactCta} />
+            <div className='my-n90'>
+                <ContactCta {...page.contactCta} />
+            </div>
         </>
     )
 }

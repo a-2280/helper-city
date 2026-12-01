@@ -22,7 +22,7 @@ export default async function VisitPage() {
     return (
         <>
             <PageHero title={page.title} intro={page.description} section='visit' />
-            <CardImageSection {...page.dayOut} />
+            <CardImageSection {...page.dayOut} looseHeading />
             <div className='flex flex-col gap-60 m-gap-120'>
                 <Callout {...page.planVisit} />
                 <LinkListSection {...page.gettingToKnow} />

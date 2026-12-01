@@ -107,6 +107,8 @@ These are deliberate. Never change them to match Figma.
 - The alert title is a `<p>`.
 - The alert has no close button.
 - The mobile search field stays at 16px, not Figma's 14px, so iOS doesn't zoom.
+- The search filter chips include "City information", which Figma omits, so those five pages can be filtered.
+- The search filter chips stay on mobile, though Figma's mobile frame has none, so phone users can filter.
 - The gallery arrows and the hero page numbers stay on mobile. Figma has neither, but swipe alone isn't accessible.
 ## Motion
  

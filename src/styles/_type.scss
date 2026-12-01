@@ -9,8 +9,9 @@ body {
     font: 400 96px/1 var(--hc-font-editorial);
     letter-spacing: -0.06em;
     hyphens: auto;
+    overflow-wrap: break-word;
     @media (max-width: 768px) {
-        font-size: 64px;
+        font-size: min(64px, 100vw * 64 / 393);
         line-height: 1.04;
         letter-spacing: -0.05em;
     }

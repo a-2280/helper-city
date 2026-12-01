@@ -15,9 +15,11 @@
 }
 
 .search-submit {
-    padding: 17px 22px;
+    align-self: center;
+    padding: calc(17px - var(--border)) calc(22px - var(--border));
     border-radius: 30px;
     @media (max-width: 768px) {
+        align-self: stretch;
         font: 700 14px/normal var(--hc-font-utility);
     }
 }

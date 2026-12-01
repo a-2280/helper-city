@@ -51,6 +51,9 @@
     color: var(--hc-color-surface);
     .button {
         white-space: nowrap;
+        @media (max-width: 768px) {
+            white-space: normal;
+        }
     }
     @media (max-width: 768px) {
         align-items: stretch;
@@ -66,7 +69,7 @@
     @media (max-width: 768px) {
         flex: none;
         padding-top: calc(var(--hc-space-24) + var(--hc-rule-width));
-        font-size: 48px;
+        font-size: min(48px, 100vw * 48 / 393);
         line-height: 1.1;
         letter-spacing: -0.06em;
     }

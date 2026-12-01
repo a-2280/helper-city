@@ -4,7 +4,7 @@ import Icon from './icon'
 export default function PaymentOptions({ heading, options = [] }) {
     if (!options.length) return null
     return (
-        <section className='hc-focused flex flex-col align-center gap-60 m-gap-30'>
+        <section className='hc-focused flex flex-col gap-60 m-gap-30 text-center'>
             {heading && <h2 className='payment-heading hc-lead'>{heading}</h2>}
             <ul className='grid grid-2 gap-60 m-grid-1 m-gap-14'>
                 {options.map((option) => (

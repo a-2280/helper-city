@@ -13,7 +13,7 @@ export default function CityHallCard({ name, address, phone, image, link }) {
                     <h2 className='city-hall-name hc-section'>{name}</h2>
                     {address && <address className='hc-lead'>{address.replaceAll('\n', ', ')}</address>}
                 </div>
-                <div className='city-hall-actions flex gap-10 m-flex-col m-gap-6 align-center'>
+                <div className='city-hall-actions flex gap-10 m-flex-col m-gap-6 align-start'>
                     {phone && <a href={telHref(phone)} className='button button--primary hc-button'>Call {phone}</a>}
                     <CmsLink link={link} className='button button--secondary hc-button' />
                 </div>

@@ -34,7 +34,7 @@
 .split-hero-title {
     line-height: 1;
     @media (max-width: 768px) {
-        font-size: 48px;
+        font-size: min(48px, 100vw * 48 / 393);
         line-height: 1.1;
         letter-spacing: -0.06em;
     }
