@@ -4,7 +4,7 @@ import SanityImage from './sanityImage'
 export default function Gallery({ images = [] }) {
     if (!images?.length) return null
     return (
-        <Carousel label='Photo gallery' className='carousel--gallery'>
+        <Carousel label='Photo gallery' className='carousel--gallery' slidesPerView='auto' centeredSlides>
             {images.map((image) => <SanityImage key={image._key} image={image} sizes='(max-width: 768px) 76vw, 64vw' className='carousel-image' />)}
         </Carousel>
     )

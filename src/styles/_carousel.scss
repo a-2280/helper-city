@@ -4,18 +4,13 @@
     position: relative;
 }
 
-.carousel-viewport,
-.carousel-track {
+.carousel .swiper {
     height: 100%;
-}
-
-.carousel-track {
     touch-action: pan-y pinch-zoom;
 }
 
-.carousel-slide {
-    flex: 0 0 100%;
-    min-width: 0;
+.carousel-controls {
+    z-index: 1;
 }
 
 .carousel-arrow {

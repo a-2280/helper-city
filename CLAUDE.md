@@ -103,6 +103,7 @@ These are deliberate. Never change them to match Figma.
 - The alert title is a `<p>`.
 - The alert has no close button.
 - The mobile search field stays at 16px, not Figma's 14px, so iOS doesn't zoom.
+- The gallery arrows and the hero page numbers stay on mobile. Figma has neither, but swipe alone isn't accessible.
 ## Motion
  
 - Every page has the CB Works set: Lenis smooth scroll, a page fade and sal reveals. Hover and focus transitions are done in CSS.
@@ -111,7 +112,7 @@ These are deliberate. Never change them to match Figma.
 - **Reveals:** `className='fade--in' data-sal`, with `delay-100` to stagger.
 - All of it turns off under `prefers-reduced-motion`.
 - Content stays visible with JavaScript off. Hide elements only once sal has initialised.
-- **Carousels** (the Home hero and "Why Helper") use Swiper (`swiper/react`) with the Navigation, Pagination, Keyboard and A11y modules, and no autoplay. Use Embla only for autoplay or smooth-scrolling strips.
+- **Carousels** (the Home hero, the gallery and "Why Helper") use Swiper (`swiper/react`) with the Navigation, Pagination, Keyboard and A11y modules, and no autoplay. Use Embla only for autoplay or smooth-scrolling strips.
 ## Seed content
  
 - `scripts/seed/index.js` runs with `npx sanity exec scripts/seed/index.js --with-user-token`. It uses `createOrReplace` with fixed IDs, so it can run again on an unedited dataset.
