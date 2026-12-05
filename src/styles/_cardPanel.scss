@@ -39,15 +39,10 @@
     .link-card-arrow rect {
         fill: currentColor;
     }
-    &.active .link-card-arrow {
-        border-radius: 50%;
-        background: var(--hc-color-surface);
-        color: var(--hc-color-content);
-    }
     &:not(.active) {
-        background: color-mix(in srgb, var(--hc-color-content) 80%, transparent);
+        background: color-mix(in srgb, var(--hc-color-content) 25%, transparent);
         .link-card-arrow {
-            opacity: 0.7;
+            opacity: 0.5;
         }
     }
     &:focus-visible {
@@ -57,6 +52,9 @@
     @media (max-width: 768px) {
         &:not(.active) {
             background: var(--hc-color-content);
+        }
+        &:not(.active) .link-card-arrow {
+            opacity: 1;
         }
     }
 }
