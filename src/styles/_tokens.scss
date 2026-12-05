@@ -1,19 +1,32 @@
 /*---- ## Tokens Styling ----*/
 
 :root {
-    --hc-color-page: #fbf6ea;
-    --hc-color-surface: #fffcf7;
-    --hc-color-content: #8c352b;
+    --hc-color-paper: #fffcf7;
+    --hc-color-cream: #fbf6ea;
+    --hc-color-off-white: #fcfbf9;
+    --hc-color-sand: #f7efd8;
+    --hc-color-stone: #c4b3a9;
+    --hc-color-yellow: #ffd87e;
+    --hc-color-orange: #e06822;
+    --hc-color-brick: #8c352b;
+    --hc-color-surface-brand: #8f3626;
+    --hc-color-text-primary: #8f3626;
+    --hc-color-text-inverse: #fffcf7;
+    --hc-color-background-page: #fbf6ea;
+    --hc-color-surface-muted: #f7efd8;
+    --hc-color-page: var(--hc-color-cream);
+    --hc-color-surface: var(--hc-color-paper);
+    --hc-color-content: var(--hc-color-brick);
+    --hc-color-brand: var(--hc-color-brick);
+    --hc-color-rule: var(--hc-color-brick);
+    --hc-color-mark: var(--hc-color-brick);
+    --hc-color-muted: var(--hc-color-sand);
+    --hc-color-notice: var(--hc-color-orange);
+    --hc-color-yellow-observed: var(--hc-color-yellow);
+    --hc-color-search-field: var(--hc-color-off-white);
     --hc-color-content-hover: #6f2a1e;
-    --hc-color-brand: #8c352b;
-    --hc-color-rule: #8c352b;
-    --hc-color-muted: #f7efd8;
     --hc-color-accent: #9c3900;
-    --hc-color-mark: #8c352b;
-    --hc-color-notice: #e06822;
-    --hc-color-yellow-observed: #ffd87e;
     --hc-color-alert-yellow: #ffc146;
-    --hc-color-search-field: #fcfbf9;
     --hc-color-inverse-rule: #fffcf780;
     --hc-font-editorial: "Montagu Slab", serif;
     --hc-font-body: "FOSS Modern", sans-serif;
@@ -21,6 +34,7 @@
 }
 
 :root {
+    --hc-space-3: 3px;
     --hc-space-6: 6px;
     --hc-space-10: 10px;
     --hc-space-12: 12px;
@@ -30,6 +44,7 @@
     --hc-space-30: 30px;
     --hc-space-60: 60px;
     --hc-space-90: 90px;
+    --hc-space-180: 180px;
     --hc-container-wide: 1668px;
     --hc-container-focus: 1108px;
     --hc-gutter-desktop: 30px;
