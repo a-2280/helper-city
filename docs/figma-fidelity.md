@@ -1,0 +1,269 @@
+# Figma fidelity: source of truth
+
+Read this before touching any UI. It records what the Figma file says, so every session works from the same facts instead of re-deriving or guessing them.
+
+- Figma file key: `GLFM4mK9nyxdPs0AwfocPF`
+- Page: "Clean Pages for Dev" (node `174:27341`)
+- Last verified against Figma: 2026-12-04
+- Figma is read-only. Never edit the file.
+
+Anything marked **Verified** was checked against a Figma node on the date above. Anything still marked **Open** under [Open questions](#open-questions), and anything marked **Pending comparison** under [Deliberate differences from Figma](#deliberate-differences-from-figma), is undecided: do not pick a side in code.
+
+## Page map
+
+Desktop frames are 1728 wide. Mobile frames are 393 wide.
+
+| Page             | Desktop     | Mobile      |
+| ---------------- | ----------- | ----------- |
+| Home             | `183:29681` | `252:19570` |
+| Services         | `252:19815` | `258:20015` |
+| Government       | `238:8598`  | `266:3783`  |
+| Community        | `238:13270` | `267:4068`  |
+| Visit            | `238:15199` | `267:4471`  |
+| Search           | `238:13421` | `268:4621`  |
+| Contact          | `238:13616` | `272:5900`  |
+| Payments         | `238:16469` | `274:6274`  |
+| Community events | `238:16658` | `274:6488`  |
+| Swimming pool    | `238:13903` | `274:6720`  |
+
+## Interaction-state frames
+
+Loose frames next to the pages are not pages. They appear to be interaction states. Use them as the reference for those states.
+
+- Home `238:16913`, `238:16933`, `238:16953`: the three slides of the "Why Helper?" image slider
+- Home `238:6362`, `238:16972`, `239:17011`, `240:1328`: the four states of the "Make yourself at home" panel
+- Community `240:1369`, `240:1376`, `240:1383`, `240:1390`: four states of the same kind of panel
+- Home `237:6351` is an image library, and `174:27828` is a copy of the hero cards
+
+## Rules
+
+1. **Figma is the source of truth.** Figma wins unless there is an accessibility or functional reason (see the standing rule under [Deliberate differences from Figma](#deliberate-differences-from-figma)). Don't improve, simplify or normalize the design. If the design looks inconsistent with itself, list it under [Open questions](#open-questions) instead of picking a side.
+2. **Never pull a whole page with `get_design_context`.** Use `get_metadata` on the page frame to list its sections, then call `get_design_context` and `get_screenshot` one section at a time. If a response is truncated or comes back as metadata only, go one level deeper.
+3. **The generated code from Figma is a reference for values, not code to paste.** Use the project's existing components and tokens.
+4. **Every color, font size, line height, letter spacing, radius and spacing value must come from a Figma variable or the node's own properties.** No nearest-Tailwind-default substitutions. The spacing scale is 0, 3, 6, 10, 12, 14, 20, 24, 30, 60, 180. (**Verified:** `space/180` exists on five desktop frames. See [Spacing](#spacing).)
+5. **Units. Verified** with `get_design_context` on Search desktop text nodes `238:13429`, `238:13442`, `I238:13443;158:3706` and the nav `238:13423`:
+    - `letterSpacing` is a percent of the font size. `-5` on 64px renders as -3.2px, so write `-0.05em`. `1` on 12px renders as 0.12px, so write `0.01em`. Never read it as px.
+    - `lineHeight` as a decimal (`1`, `1.04`, `1.1`, `1.2`) is a unitless multiplier. Write `line-height: 1.04`.
+    - `lineHeight: 100` is **not** 100%. It is Figma's Auto line height. `get_design_context` returns `leading-[normal]` for these styles, so write `line-height: normal`. This applies to Label 14, Body Foss 30, Utility Inter 14 and Utility Inter 12.
+6. **`color/brick` (`#8c352b`) and `surface/brand` (`#8f3626`) are two different tokens.** Keep them separate and use whichever each node uses. `text/primary` is also `#8f3626` and is used widely on interior pages. See [Colors](#colors).
+7. **Desktop layout facts:** 1728 frame, 30px page gutter (1668 content width), narrow content column 1108 wide and centered, nav 79 tall, the strip under the nav on interior pages 57 tall, page heading block 487 tall. The Home frame is 1718 wide, but its hero image and footer are 1728 wide and start at x = -5. On Home, treat the hero image's edges as the viewport edges for everything: viewport x = frame x + 5. The Home nav frame is also off (1717 wide), so use the nav on any other page as the reference.
+8. **Mobile layout facts:** 393 frame. Each mobile frame contains an iOS "Status Bar/Pro" instance (59px). It is not part of the site. The mobile header frame is 121 tall including that status bar, so the real header is 62px. Subtract the status bar from every mobile y position. **Verified** on Contact mobile (`272:5900`): the status bar and header frame both start at y = -2.44, not 0, so site y = frame y - 56.56 there. Read the status bar's own y in each frame before subtracting. On that frame the content starts at site y = 52, 10px above the bottom of the 62px header.
+9. **Ignore hidden layers** (for example "Vector 6", `183:29695`).
+10. **Deliberate exception:** the full-bleed Home hero is at least 100svh tall (`min-height: 100svh`) instead of the fixed Figma height (1052 desktop, 852 mobile). Use `svh`, not `dvh` or `vh`: `dvh` resizes the hero when the mobile address bar hides and makes the page jump. **Verified** 2026-12-04: no other hero uses `dvh` or `vh`. The Services and Government image heroes are not viewport-height at all (see [Open questions](#open-questions), item 9). The nav overlays the top of the hero. Content inside the hero is anchored to the bottom edges, not positioned from the top. On desktop the cards block (607 x 509, `183:29712`) sits bottom-left and the small block (410 x 127, `183:29683`) sits bottom-right. The cards' content starts 30px from the left viewport edge, not 35. The frame draws the block 5px too far right.
+11. **Only the 1728 and 393 widths have designs.** Don't change how the layout behaves between them in this pass. If matching either width requires that, stop and ask.
+12. **Text and images come from Sanity and may differ from the Figma copy.** That is not a bug. Compare layout, type and spacing.
+13. **Tolerance:** font family, weight, size, line height, letter spacing and colors must match exactly. Positions and sizes within 1px. Figma has fractional values like 859.99 and 323.2. Round them, don't chase them.
+14. **Until FOSS Modern loads, don't adjust spacing, widths or line breaks on anything set in FOSS Modern.** The site currently renders that text in a Helvetica fallback, so measuring against it means correcting for the wrong font. See [Fonts](#fonts).
+
+## Tokens
+
+Merged from `get_variable_defs` on all 20 page frames in the page map. Code tokens live in `src/styles/_tokens.scss`. Type classes live in `src/styles/_type.scss`.
+
+"All" means every desktop and mobile frame. "d" is desktop, "m" is mobile.
+
+### Colors
+
+| Figma variable    | Value     | Code token                   | Seen on                                                                  |
+| ----------------- | --------- | ---------------------------- | ------------------------------------------------------------------------ |
+| `color/paper`     | `#fffcf7` | `--hc-color-paper`           | All                                                                      |
+| `color/cream`     | `#fbf6ea` | `--hc-color-cream`           | Home, Services, Government (d+m). Mobile only on the other seven pages    |
+| `color/off-white` | `#fcfbf9` | `--hc-color-off-white`       | Home, Search (d+m)                                                       |
+| `color/sand`      | `#f7efd8` | `--hc-color-sand`            | Visit d                                                                  |
+| `color/stone`     | `#c4b3a9` | `--hc-color-stone`           | Home, Search, Payments (d+m)                                             |
+| `color/yellow`    | `#ffd87e` | `--hc-color-yellow`          | Search d                                                                 |
+| `color/orange`    | `#e06822` | `--hc-color-orange`          | Home (d+m)                                                               |
+| `color/brick`     | `#8c352b` | `--hc-color-brick`           | All                                                                      |
+| `surface/brand`   | `#8f3626` | `--hc-color-surface-brand`   | Home, Search, Contact (d+m)                                              |
+| `text/primary`    | `#8f3626` | `--hc-color-text-primary`    | Every interior page except Services (d+m) and Government m. Not on Home  |
+| `text/inverse`    | `#fffcf7` | `--hc-color-text-inverse`    | Services d, Visit d, Search d, Contact (d+m)                             |
+| `background/page` | `#fbf6ea` | `--hc-color-background-page` | Desktop only: Community, Visit, Search, Contact, Payments, Events, Pool  |
+| `surface/muted`   | `#f7efd8` | `--hc-color-surface-muted`   | Community events (d+m)                                                   |
+| `Warm White`      | `#fffef8` | none                         | All mobile frames. It belongs to the iOS status bar, which is not the site |
+
+Which red a node uses is not predictable from the page. **Verified** on Search desktop: the nav bar, page heading, search chips, Contact CTA and footer use `color/brick`. The breadcrumb, result category labels, result titles, result text and result rules use `text/primary`.
+
+Older project tokens are kept as aliases so existing styles keep working. Prefer the Figma-named token for new or corrected code.
+
+| Older token                  | Points to              |
+| ---------------------------- | ---------------------- |
+| `--hc-color-page`            | `--hc-color-cream`     |
+| `--hc-color-surface`         | `--hc-color-paper`     |
+| `--hc-color-content`         | `--hc-color-brick`     |
+| `--hc-color-brand`           | `--hc-color-brick`     |
+| `--hc-color-rule`            | `--hc-color-brick`     |
+| `--hc-color-mark`            | `--hc-color-brick`     |
+| `--hc-color-muted`           | `--hc-color-sand`      |
+| `--hc-color-yellow-observed` | `--hc-color-yellow`    |
+| `--hc-color-search-field`    | `--hc-color-off-white` |
+
+`--hc-color-brand` is **not** Figma's `surface/brand`. It holds brick. Its three uses need checking node by node in the component pass.
+
+These code tokens have no Figma variable. Each needs its value confirmed on the node that uses it, or a decision to keep it as a deliberate difference:
+
+| Code token                 | Value       | Used in                                       |
+| -------------------------- | ----------- | --------------------------------------------- |
+| `--hc-color-content-hover` | `#6f2a1e`   | Button hover                                  |
+| `--hc-color-accent`        | `#9c3900`   | Search placeholder, link card icon, payment note |
+| `--hc-color-alert-orange`  | `#bd571b`   | Home alert background. A deliberate difference, row 20 |
+| `--hc-color-alert-yellow`  | `#ffc146`   | Home alert, yellow tone                       |
+| `--hc-color-inverse-rule`  | `#fffcf780` | Paper at 50%                                  |
+
+### Spacing
+
+| Figma variable | Value | Code token       | Seen on                                             |
+| -------------- | ----- | ---------------- | --------------------------------------------------- |
+| `space/0`      | 0     | write `0`        | All                                                 |
+| `space/3`      | 3     | `--hc-space-3`   | All                                                 |
+| `space/6`      | 6     | `--hc-space-6`   | All                                                 |
+| `space/10`     | 10    | `--hc-space-10`  | All                                                 |
+| `space/12`     | 12    | `--hc-space-12`  | All                                                 |
+| `space/14`     | 14    | `--hc-space-14`  | All                                                 |
+| `space/20`     | 20    | `--hc-space-20`  | All                                                 |
+| `space/24`     | 24    | `--hc-space-24`  | Most frames                                         |
+| `space/30`     | 30    | `--hc-space-30`  | All                                                 |
+| `space/60`     | 60    | `--hc-space-60`  | All                                                 |
+| `space/180`    | 180   | `--hc-space-180` | Desktop: Community, Visit, Search, Contact, Payments |
+
+`--hc-space-90` exists in code but is not a Figma variable. Treat 90 as a raw node value until a node confirms it.
+
+Figma also uses raw spacing values that are not variables. **Verified** examples: button padding 18px horizontal, search field padding 18px vertical, search submit padding 17px and 22px, nav utility action padding 6px top, 8px bottom, 12px horizontal. Use the node's value as is.
+
+### Radii, borders and effects
+
+Figma has no variables for these. They come from node properties. **Verified** so far:
+
+| Value                     | Node                                   | Code                         |
+| ------------------------- | -------------------------------------- | ---------------------------- |
+| Radius 4                  | Nav bar                                | `--hc-radius-nav`            |
+| Radius 47                 | Buttons                                | `--hc-radius-cta`            |
+| Radius 16                 | Nav "Pay a utility bill"               | raw                          |
+| Radius 29                 | Search field                           | raw                          |
+| Radius 30                 | Search submit                          | raw                          |
+| Radius 56                 | Search filter chips                    | raw                          |
+| Border and rule 1.6       | Secondary button, rules, nav action    | `--hc-rule-width`            |
+| Border 1.4                | Primary button                         | `--hc-cta-border-width`      |
+| Background blur 20        | Nav bar                                | `--hc-photo-backdrop-blur`   |
+
+`--hc-radius-card` (10) and `--hc-radius-overlay` (20) are not yet verified against a node.
+
+### Fonts
+
+| Family       | Figma weights      | Status in the running site, checked 2026-12-04                                                                   |
+| ------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Montagu Slab | 400 and 500        | Real webfont. Variable 100 to 700 with the optical size axis. 400 and 500 both render                            |
+| Inter        | 700                | Real webfont. Variable 100 to 900. 700 renders                                                                   |
+| FOSS Modern  | 700                | **Not loading.** No font file in the repo and no `@font-face`. Body text renders in the system fallback (Helvetica Bold on macOS) |
+
+Every body, lead, small, nav and breadcrumb text is FOSS Modern in Figma, so nothing set in it can match until the font files are added. Do not substitute another font. Rule 14 applies until then.
+
+When the FOSS Modern files are in the repo:
+
+1. Add the `@font-face` (the project does this with `next/font/local` in `src/app/fonts/`) and feed it into `--hc-font-body`.
+2. Confirm weight 700 renders as the real font, not a synthesized bold.
+3. Re-check the computed `font-family` on body text and that the rendered font is FOSS Modern.
+4. Update the table above. Only then measure spacing, widths and line breaks on FOSS Modern text.
+
+### Type styles
+
+Letter spacing is shown as Figma gives it (percent) and as CSS.
+
+| Figma style                      | Family       | Weight | Size | Line height | Letter spacing | Code class                                              |
+| -------------------------------- | ------------ | ------ | ---- | ----------- | -------------- | ------------------------------------------------------- |
+| Display/Montagu Regular 96       | Montagu Slab | 400    | 96   | 1           | -6, `-0.06em`  | `.hc-display` (desktop)                                 |
+| Display/Montagu Regular 64       | Montagu Slab | 400    | 64   | 1.04        | -5, `-0.05em`  | `.hc-statement` (desktop), `.hc-display` (mobile)       |
+| Heading/Montagu Regular 48       | Montagu Slab | 400    | 48   | 1.1         | -6, `-0.06em`  | `.hc-section` (desktop)                                 |
+| Heading/Montagu Regular 36       | Montagu Slab | 400    | 36   | 1.1         | -4, `-0.04em`  | `.hc-subhead`, `.hc-heading` and `.hc-statement` (mobile) |
+| Heading/Montagu Regular 32       | Montagu Slab | 400    | 32   | 1.1         | -4, `-0.04em`  | `.hc-title` (desktop), `.hc-section` (mobile)           |
+| Title/Montagu Regular 24         | Montagu Slab | 400    | 24   | 1.1         | -4, `-0.04em`  | `.hc-title-24`, `.hc-title` (mobile)                    |
+| Title/Montagu Medium 20          | Montagu Slab | 500    | 20   | 1.1         | -2, `-0.02em`  | `.hc-title-20`                                          |
+| Title/Montagu Medium 20 All Caps | Montagu Slab | 500    | 20   | 1.1         | 0              | `.hc-banner-title`                                      |
+| Label/Montagu Medium 16          | Montagu Slab | 500    | 16   | 1.2         | 0              | `.hc-button`                                            |
+| Label/Montagu Medium 14          | Montagu Slab | 500    | 14   | normal      | 0              | `.hc-button--compact`                                   |
+| Montagu Medium 16 All Caps       | Montagu Slab | 500    | 16   | 1.2         | 1, `0.01em`    | `.hc-caps`                                              |
+| Body/Foss 30                     | FOSS Modern  | 700    | 30   | normal      | -3, `-0.03em`  | `.hc-body-30`                                           |
+| Body/Foss 20                     | FOSS Modern  | 700    | 20   | 1.2         | 0              | `.hc-lead` (desktop)                                    |
+| Body/Foss 16                     | FOSS Modern  | 700    | 16   | 1.2         | 0              | `.hc-body`, `.hc-lead` (mobile)                         |
+| Body/Foss 14                     | FOSS Modern  | 700    | 14   | 1.2         | 0              | `.hc-small`                                             |
+| Utility/Inter Bold 14            | Inter        | 700    | 14   | normal      | 0              | `.hc-utility`                                           |
+| Utility/Inter Bold 12            | Inter        | 700    | 12   | normal      | 1, `0.01em`    | `.hc-eyebrow`                                           |
+
+Where each style appears, when it is not on every frame:
+
+- Display 96: desktop only, on every interior page except Government and Search
+- Heading 48: Home d, Services d, Government d, Community d, Contact (d+m), Events (d+m), Pool m
+- Title Medium 20 and Label 14: Home only (d+m)
+- Body Foss 30: every desktop frame, no mobile frame
+- "Montagu Medium 16 All Caps" has no "Helper City/" prefix in Figma. It is the same style family.
+
+These code classes have no matching Figma text style. Check each against the node it is used on before trusting it:
+
+- `.hc-heading` on desktop (64 / 1.2 / `-0.06em`), used by the panel and plain callouts
+- `.hc-display--loose` (line height 1.1 on desktop)
+- `.hc-section--loose` (line height 1.2 on desktop)
+
+Text in Figma that is not backed by a text style. Take values from the node. **Verified:**
+
+| Text                           | Node                    | Values                                             |
+| ------------------------------ | ----------------------- | -------------------------------------------------- |
+| Search field placeholder       | `158:3661`              | Inter 700, 16, normal, `color/stone`. Matches `.hc-search-input` except the color |
+| Mobile nav wordmark            | `252:17704`             | FOSS Modern 700, 24, normal, `-0.02em`             |
+| Nav "Search" link, active page | `I238:13423;158:3593`   | FOSS Modern 700, 16, normal, `-0.02em`, underlined |
+
+## Deliberate differences from Figma
+
+**Standing rule, decided 2026-12-04:** Figma wins unless there is an accessibility or functional reason. A hover, placeholder or note color that drops text below WCAG AA contrast counts as a reason. This is a city government site, so AA contrast is a requirement, not a preference. Apply this to any new case, and add a row here when it produces a difference.
+
+The earlier project rules listed the rows below as intentional and told sessions never to change them. That blanket rule no longer applies. Each one now has a status:
+
+- **Keep:** it has an accessibility or functional reason, or it is a hover or focus style on an element with no Figma state frame. Don't change it to match Figma.
+- **Match Figma:** the difference has been removed. The row stays as a record. "In part" means the row says what was taken from Figma and what was not.
+- **Pending comparison:** the owner is choosing by eye from side-by-side screenshots. Leave the code exactly as it is until they answer. No row has this status at the moment.
+- **Ask the designer:** decided for the build, and still to be raised with the designer. Leave the code as it is until the designer answers.
+- **Known exception:** it matches Figma even though it fails the standing rule, because the owner chose it. Leave it alone until it is resolved, and do not read it as a precedent for any other case.
+
+Rule 10 (the 100svh hero) is the one deliberate exception that came with this doc. It is not repeated here.
+
+**Verified** about Figma's states: the component library (`158:3563`, "02 Component library") has Hover variants for the primary, secondary and compact buttons, the text link, the nav link, the service tile, the service link row, the service banner and the quick link. Every Hover variant opened (buttons `174:26271`, `174:26267`, `187:5321`; text link `187:7110`; nav link `174:25994`; link row `174:26870`; banner `183:29324`) is the default at 70% opacity. Focus and disabled states exist only as frames named "PROPOSED".
+
+Contrast figures below are calculated from the token values with the WCAG formula. The ones marked "about" are approximate. WCAG AA needs 4.5:1 for this text.
+
+| #   | Difference                                                                                                                                                                                | Where it lives                                                                                                            | Why, per the earlier rules                                                    | Status                                                                                                                                                      |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Real `<h1>` to `<h3>` headings with type classes, where Figma has plain text layers                                                                                                        | Every component, for example `src/components/pageHero.js`                                                                  | Not stated in the list. A separate rule required one `h1` per page and headings in order | **Keep.** Accessibility. No visual effect                                                                                                                    |
+| 2   | Text links, nav links and link cards underline on hover. Figma's Hover variants fade to 70%                                                                                                | `.underline-hover` in `_global.scss`; `_linkCard.scss` L29 to L37                                                          | Not stated                                                                    | **Keep. Decided 2026-12-04.** The exception stands: brick text at 70% on cream is about 3.7:1, below AA |
+| 3   | The same underline on elements that have no Figma state frame: nav wordmark, breadcrumbs, footer links and phone, search chips                                                             | `header.js`, `breadcrumbs.js`, `footer.js`, `searchForm.js`                                                                | Not stated                                                                    | **Keep.** No state frame exists. Revisit if row 2 changes, so links stay consistent                                                                          |
+| 4   | Buttons darken (primary) or fill (secondary, outline) on hover. Figma's Hover variants fade to 70%                                                                                         | `_button.scss` L19 to L22, L28 to L31, L51 to L54, L60 to L63                                                              | "The 70% fade fails contrast"                                                 | **Keep.** Functional. At 70% the primary button is about 3.9:1 and the secondary about 3.7:1                                                                 |
+| 5   | Inactive photo cards had an 80% brick backing. Figma uses 25% (Home state frames `238:6362`, `238:16972`, `239:17011`, `240:1328`) | `_cardPanel.scss` L42 to L43. On mobile they are solid, L53 to L55 | Not stated. A separate rule required a backing for text over photos | **Match Figma. Decided 2026-12-04 from side-by-side screenshots, built.** One decision with row 7. Inactive cards have the 25% backing on desktop. On mobile every card is solid brick, as in Figma. **Known exception to the standing rule. Ask the designer.** At 25% the inactive card text (paper, 16px) is not guaranteed AA on desktop: it is 1.5:1 over a white photo (calculated), and passes only over mid-tone or darker photos. The card photos come from Sanity, so this can't be predicted. The fallback is the previous 80% backing, which is 4.8:1 over a white photo. Leave it alone until this is resolved. It is not a precedent for other text over photos (row 9 went the other way for that reason) |
+| 6   | Inactive photo-card text stays full color and 16px. Figma uses 50% and 14px                                                                                                                | `.link-card--banner` in `_cardPanel.scss` (no reduced style exists)                                                        | "Keeps contrast, and nothing changes size when a card becomes active"         | **Keep.** Functional                                                                                                                                        |
+| 7   | The active photo card's arrow was a solid paper circle with a brick arrow. Figma's is translucent | `_cardPanel.scss` L44 to L46, and L56 to L58 for mobile | "A second cue besides the 100% vs 80% backing" | **Match Figma. Decided 2026-12-04 from side-by-side screenshots, built.** One decision with row 5. Every arrow is the translucent circle: 50% on inactive desktop cards, full strength on the active card and on mobile |
+| 8   | The search placeholder is `--hc-color-accent` (`#9c3900`). Figma uses `color/stone` (`158:3661`, verified)                                                                                 | `_search.scss` L9 to L11                                                                                                   | Not stated                                                                    | **Keep. Decided 2026-12-04.** The exception stands: stone on off-white is about 2:1, below AA. The accent is about 6.8:1 |
+| 9   | The hero page numbers sit on an 80% brick panel with blur. Figma has no backing behind them (`183:29684`, verified) | `_carousel.scss` L53 to L60 | Not stated. A separate rule required a backing for text over photos | **Keep. Decided 2026-12-04 from side-by-side screenshots.** Functional: hero photos come from Sanity and can't be predicted, so the backing guarantees legibility. Over a pure white photo the paper numbers are still 4.8:1 on the panel |
+| 10  | Page numbers (hero and "Why Helper?"). Figma shows the other numbers at 30% opacity with a rule under every number (`158:4539`, `183:29683`, verified). The build takes Figma's structure but not its opacity on the numbers | `_carousel.scss` L26 to L36; `_whyHelper.scss` L30 to L32; the `<span>` in `carousel.js` L35 | Not stated | **Match Figma in part. Decided 2026-12-04 from side-by-side screenshots, built.** Every number has a rule, and the rules of the other numbers are at 30%, as in Figma. The numbers stay at a strength that passes AA on their background. "Why Helper?" (brick on the paper card): 77%, which is 4.5:1, where Figma's 30% is 1.7:1. Hero (paper on the row 9 panel): full strength, because over a white photo the most dimming that still gives 4.5:1 is 95%, which can't be seen. Hovering a number shows its rule at full strength |
+| 11  | The payment note uses the eyebrow style in brick. Figma uses stone                                                                                                                         | `paymentOptions.js` L22                                                                                                    | Not stated                                                                    | **Keep. Decided 2026-12-04.** The exception stands: stone on paper is about 2:1, below AA |
+| 12  | Phone numbers are `tel:` links                                                                                                                                                             | `telHref` in `src/sanity/lib/resolveHref.js`; `footer.js`, `cityHallCard.js`, `contactCta.js`                              | Not stated in the list. The accessibility rules require it                    | **Keep.** Functional                                                                                                                                        |
+| 13  | The alert title is a `<p>`, not a heading | `homeHero.js` L24 | Not stated | **Keep.** Markup only, no visual effect. The alert comes before the page's `h1` |
+| 14  | The alert had no close button. Figma shows a 28px close button at its top right (`252:17209` desktop, `272:4237` mobile, verified) | `homeAlert.js`, `_homeAlert.scss` | Not stated | **Match Figma. Decided 2026-12-04, built.** A real `<button>` labelled "Dismiss alert". Dismissal is remembered per alert in `localStorage`, keyed on the alert's title and text, so a new alert shows again. An inline script after the alert hides a dismissed one before the first paint, so returning visitors don't see it flash (the pattern in Next's "Preventing flash before hydration" guide) |
+| 15  | The mobile search field stays at 16px. Figma uses 14px                                                                                                                                     | `.hc-search-input` in `_type.scss` (no mobile override)                                                                    | "So iOS doesn't zoom"                                                         | **Keep.** Functional                                                                                                                                        |
+| 16  | The search filter chips include "City information". Figma has All, Services, Government, Community, Visit (`238:13433`, verified)                                                          | `SECTION_OPTIONS` in `src/sanity/schemaTypes/constants.js`; `searchForm.js` L8                                             | "So those five pages can be filtered"                                         | **Keep.** Functional                                                                                                                                        |
+| 17  | The search filter chips stay on mobile. Figma's mobile frame has none                                                                                                                      | `searchForm.js` L14 to L22                                                                                                 | "So phone users can filter"                                                   | **Keep.** Functional                                                                                                                                        |
+| 18  | The gallery arrows and the hero page numbers stay on mobile. Figma has neither | `carousel.js`; `_carousel.scss` L61 to L65; `_gallery.scss` L32 to L34 | "Swipe alone isn't accessible" | **Keep.** Functional |
+| 19  | On mobile the alert title has 20px of right padding. Figma has none | `_homeAlert.scss` L25 | Added with the close button (row 14) | **Keep. Decided 2026-12-04.** Functional: a long first line can't run under the close button |
+| 20  | The alert background is `--hc-color-alert-orange` (`#bd571b`). Figma uses `color/orange` (`#e06822`) with `color/paper` text and buttons (`252:17248`) | `_tokens.scss` L28; `_homeAlert.scss` L8 | Added 2026-12-04 | **Keep. Decided 2026-12-04. Ask the designer.** Paper on `color/orange` is 3.32:1, below AA for the 14px text and the 14px button labels. The token is the lightest shade of the same hue that reaches 4.5:1 against paper: hue 22° and saturation 75% held in HSL, lightness lowered from 50.6% to 42.4%. `#bd571b` is 4.52:1, and one step lighter (`#be571b`) is 4.49:1. It is used by the alert only, and `--hc-color-orange` is unchanged. Checked: alert text and the outline button label (paper on the background) 4.52:1; the fill button label (brick on paper) 7.7:1; the hover states are the same two pairs; the close button's × 5.1:1 |
+
+The earlier list had 17 items. Its "links and cards underline" item is split into rows 2 and 3 here. Rows 19 and 20 were added on 2026-12-04.
+
+Not a difference: the nav "Pay a utility bill" button and the carousel arrows already use Figma's 70% fade (`.fade`).
+
+## Open questions
+
+Do not resolve an **Open** item in code. Ask.
+
+1. **Search desktop, result category labels. Resolved 2026-12-04.** Results 1 to 17 (from `238:13441`) use Inter 700, 12, `0.01em`. Results 18 to 39 (from `238:13492`) use FOSS Modern 700, 12, `0.02em`. **Answer:** use Utility/Inter Bold 12 (Inter 700, 12, `0.01em`) for every result. The FOSS Modern variant is leftover in the design.
+2. **Home desktop, hero cards block. Resolved 2026-12-04.** The cards block (`183:29712`) starts at frame x = 0 while the hero image starts at x = -5, which would put the cards 35px from the left edge. **Answer:** 30px from the left edge, not 35. The hero image's edges are the viewport edges for everything on Home, and the Home nav frame is not a reference. Recorded in rules 7 and 10.
+3. **Two reds. Open: ask the designer.** `#8c352b` and `#8f3626` are mixed within single pages. Keep following rule 6 per node. Whether the mix is intended or a leftover in the Figma file is a question for the designer. It doesn't block anything.
+4. **Deliberate differences from Figma. Resolved 2026-12-04.** The earlier project rules listed 17 and said never to change them. **Answer:** don't keep or drop them in bulk. Each is listed with a status under [Deliberate differences from Figma](#deliberate-differences-from-figma). Rows 2, 8, 11 and 14 were decided the same day. Rows 5 and 7 (one decision), 9 and 10 were decided the same day from side-by-side screenshots.
+5. **FOSS Modern font files. Resolved 2026-12-04.** Not in the repo. **Answer:** the files are on their way. Until the font loads, rule 14 applies. The steps for when they arrive are under [Fonts](#fonts).
+6. **`CLAUDE.md`. Resolved 2026-12-04.** The earlier `CLAUDE.md` was deleted on purpose. **Answer:** don't restore it as it was. The new `CLAUDE.md` carries over everything that is not about Figma fidelity. Where the earlier file conflicts with this doc, this doc wins.
+7. **Home alert contrast. Resolved 2026-12-04. Ask the designer.** In Figma the alert's text and buttons are `color/paper` on `color/orange`, which is 3.32:1. That passes for the 24px title (large text needs 3:1) but is below the 4.5:1 AA minimum for the 14px text and the 14px button labels. **Answer:** depart from Figma. The alert has its own background token, `--hc-color-alert-orange`, and the global orange is unchanged. Recorded as row 20 under [Deliberate differences from Figma](#deliberate-differences-from-figma). The designer should be told, and may prefer a different fix.
+8. **Photo card contrast. Open: ask the designer.** Rows 5 and 7 match Figma, and that leaves the inactive photo-card text below AA over light photos: 1.5:1 over a white photo, where 4.5:1 is needed. It is a known exception to the standing rule, chosen by eye by the owner. The fallback, if the designer has no better answer, is the previous 80% backing (4.8:1 over a white photo). Don't change the cards until this is resolved, and don't use it as a precedent.
+9. **Image heroes on Services and Government. Open.** Rule 10 makes the Home hero at least 100svh tall. The image heroes on Services and Government (`.page-hero--image` in `_pageHero.scss`) keep the Figma proportion instead: `aspect-ratio: 1728 / 1051.64` on desktop and `min-height: 794px` on mobile. Should they follow rule 10 as well, or is rule 10 for Home only? Until answered, leave them as they are.
