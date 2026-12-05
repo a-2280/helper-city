@@ -10,7 +10,7 @@
     border-radius: var(--hc-radius-card);
     background: var(--hc-color-muted);
     .link-card--row {
-        height: auto;
+        flex: 1;
         @media (max-width: 768px) {
             padding-bottom: calc(var(--hc-space-24) + var(--hc-rule-width));
             background: var(--hc-rule-top), var(--hc-rule-bottom);
