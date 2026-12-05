@@ -47,7 +47,7 @@
 .callout--split {
     padding: var(--hc-space-90);
     border-radius: var(--hc-radius-card);
-    background: var(--hc-color-brand);
+    background: var(--hc-color-surface-brand);
     color: var(--hc-color-surface);
     .button {
         white-space: nowrap;
@@ -58,7 +58,7 @@
     @media (max-width: 768px) {
         align-items: stretch;
         padding: var(--hc-space-30);
-        font-size: 14px;
+        font: 700 14px/normal var(--hc-font-utility);
     }
 }
 

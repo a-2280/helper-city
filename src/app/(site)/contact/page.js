@@ -21,7 +21,7 @@ export default async function ContactPage() {
     if (!page) return <NotFound />
     return (
         <>
-            <PageHero title={page.title} intro={page.description} current={page.title} />
+            <PageHero title={page.title} intro={page.description} current='Contact' />
             <CityHallCard {...page.cityHall} />
             <LinkListSection {...page.startHere} />
             <Callout {...page.meeting} layout='plain' />
