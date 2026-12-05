@@ -27,6 +27,9 @@
     }
     .carousel-page {
         width: 90px;
+        &:not([aria-current]) span {
+            opacity: 0.77;
+        }
     }
     .carousel-pages {
         @media (max-width: 768px) {

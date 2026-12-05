@@ -32,7 +32,7 @@ export default function Carousel({ label, className = '', pagination, captions, 
 
     const renderBullet = (index, bulletClass) => {
         const number = String(index + 1).padStart(2, '0')
-        return `<button type='button' class='${bulletClass} carousel-page hc-button' aria-label='Show image ${number} of ${count}'>${number}</button>`
+        return `<button type='button' class='${bulletClass} carousel-page hc-button' aria-label='Show image ${number} of ${count}'><span>${number}</span></button>`
     }
 
     return (
