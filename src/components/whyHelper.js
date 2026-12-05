@@ -13,7 +13,7 @@ export default function WhyHelper({ eyebrow, slides = [] }) {
     return (
         <div className='fade--in' data-sal>
             <Carousel label={eyebrow} className='carousel--why hc-wide' pagination captions={captions}>
-                {slides.map((slide) => <SanityImage key={slide._key} image={slide.image} sizes='(max-width: 768px) calc(100vw - 40px), min(100vw - 60px, 1668px)' className='carousel-image' />)}
+                {slides.map((slide) => <SanityImage key={slide._key} image={slide.image} sizes='(max-width: 768px) 125vw, min(100vw - 60px, 1668px)' className='carousel-image' />)}
             </Carousel>
         </div>
     )

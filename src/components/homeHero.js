@@ -44,7 +44,7 @@ export default function HomeHero({ title, description, slides = [], alert, welco
             </div>
             {slides?.length > 0 && (
                 <Carousel label='Photos of Helper' className='carousel--hero' pagination>
-                    {slides.map((slide, index) => <SanityImage key={slide._key} image={slide} sizes='100vw' className='carousel-image' preload={index === 0} />)}
+                    {slides.map((slide, index) => <SanityImage key={slide._key} image={slide} sizes='max(100vw, 165vh)' className='carousel-image' preload={index === 0} />)}
                 </Carousel>
             )}
         </section>
