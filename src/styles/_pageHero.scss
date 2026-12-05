@@ -16,7 +16,7 @@
 }
 
 .page-hero--image {
-    aspect-ratio: 1728 / 1051.64;
+    min-height: 100svh;
     padding-top: 81.72px;
     color: var(--hc-color-surface);
     &::after {
@@ -25,10 +25,6 @@
         inset: 0;
         z-index: -1;
         background: linear-gradient(to bottom, rgb(0 0 0 / 0) 57.67%, rgb(0 0 0 / 0.29) 86.77%);
-    }
-    @media (max-width: 768px) {
-        aspect-ratio: auto;
-        min-height: 794px;
     }
 }
 
