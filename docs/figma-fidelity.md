@@ -113,7 +113,7 @@ These code tokens have no Figma variable. Each needs its value confirmed on the 
 | Code token                 | Value       | Used in                                       |
 | -------------------------- | ----------- | --------------------------------------------- |
 | `--hc-color-content-hover` | `#6f2a1e`   | Button hover                                  |
-| `--hc-color-accent`        | `#9c3900`   | Search placeholder, link card icon, payment note |
+| `--hc-color-accent`        | `#9c3900`   | Search placeholder, link card icon, payment note. **Verified** 2026-12-04 for the link card arrow: the circle in the link row and panel components (`158:4535`, `158:4536`) is `#9c3900` at 20% |
 | `--hc-color-alert-orange`  | `#bd571b`   | Home alert background. A deliberate difference, row 20 |
 | `--hc-color-alert-yellow`  | `#ffc146`   | Home alert, yellow tone                       |
 | `--hc-color-inverse-rule`  | `#fffcf780` | Paper at 50%                                  |
@@ -310,3 +310,6 @@ Do not resolve an **Open** item in code. Ask.
     - **Tile widths. Check when FOSS Modern loads.** On desktop the tall tile is 569 wide and the two beside it are 509 (`238:8618`, `238:8625`), not 539 each. All three are equal flex children. The tall tile's description (`238:8624`, "Find attendance details and the records of a decision.") is set not to wrap, and at 509 wide plus 60 of padding it pushes its tile to 569. The site keeps 539 each and lets the text wrap. In the fallback font the line is 409 wide and fits, so nothing shows yet (rule 14).
     - **Reds.** See question 3.
     - The directory rows here are all component instances, 123.2 tall on desktop and with 1.6px rules on mobile (`238:8653`, `266:3828`), which is what the site draws. That is the evidence for the component's side of question 16.
+18. **Community. Measured 2026-12-04** (`238:13270`, `267:4068`). Within tolerance at both widths, with no code changes. One open point:
+    - **Mobile photo-card text. Open: owner.** The four "Around town" cards on mobile (`267:4110` to `267:4113`) are instances of the mobile banner component (`252:19081`) with the description changed to Body/Foss 14 (FOSS Modern 700, 14, 1.2). The component itself, and its instances on Services and Government mobile (`258:20111`, `266:3825`), use Utility/Inter Bold 14. The site uses Inter on all three pages. In FOSS Modern the fourth card's text fits on one line, so that card is 133.2 tall in Figma and 150.38 on the site, and the section is 17px taller.
+    - **Reds.** The page heading (`238:13275`) is `text/primary`, and the two "Getting to know Helper" labels (`238:13294`, `238:13299`) are `#8f3626`. See question 3.
