@@ -1,0 +1,10 @@
+/*---- ## Statement Styling ----*/
+
+.statement {
+    width: calc(100% - 60px);
+    max-width: 1104.95px;
+    margin-inline: auto;
+    @media (max-width: 768px) {
+        width: calc(100% - 45.9px);
+    }
+}

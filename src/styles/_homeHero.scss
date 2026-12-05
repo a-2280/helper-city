@@ -40,7 +40,7 @@
 
 .home-welcome {
     padding: var(--hc-space-10);
-    background: color-mix(in srgb, var(--hc-color-brand) 25%, transparent);
+    background: color-mix(in srgb, var(--hc-color-surface-brand) 25%, transparent);
     @media (max-width: 768px) {
         align-self: stretch;
         padding: var(--hc-space-20);

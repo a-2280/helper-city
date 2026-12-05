@@ -50,6 +50,12 @@
     .carousel-image {
         height: 100%;
     }
+    .carousel-page {
+        line-height: normal;
+    }
+    .carousel-page::after {
+        margin-block: calc(var(--hc-rule-width) / -2);
+    }
     .carousel-controls {
         position: absolute;
         right: var(--hc-space-30);

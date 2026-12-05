@@ -55,6 +55,15 @@ Loose frames next to the pages are not pages. They appear to be interaction stat
 13. **Tolerance:** font family, weight, size, line height, letter spacing and colors must match exactly. Positions and sizes within 1px. Figma has fractional values like 859.99 and 323.2. Round them, don't chase them.
 14. **Until FOSS Modern loads, don't adjust spacing, widths or line breaks on anything set in FOSS Modern.** The site currently renders that text in a Helvetica fallback, so measuring against it means correcting for the wrong font. See [Fonts](#fonts).
 
+## Measuring the site against Figma
+
+**Verified** 2026-12-04 on Home (`183:29681`, `252:19570`) by measuring the running site in Chrome. These explain differences that are not bugs. Don't "fix" them.
+
+- **Text boxes.** Figma adds no letter spacing after the last character of a line. Browsers do. So a Figma text box is one tracking unit wider than the browser's: "City services." (`183:29757`, 64px, `-0.05em`) is 414 in Figma and 410.28 in Chrome, and 410.28 + 3.2 = 413.48. The glyphs are identical: the ink is 406px wide in both. Compare ink or line breaks, not box widths. Centered tracked text sits up to half a tracking unit to the right in the browser (1.6px at 64px), and a line can fit in the browser that wraps in Figma.
+- **Line heights.** Figma rounds each line's height to a whole pixel (64 x 1.04 = 66.56 becomes 67, 14 x 1.2 = 16.8 becomes 17). The browser keeps the fraction, so text blocks are up to 1px a line shorter on the site. Keep the unitless line height from the style.
+- **Borders.** Chrome snaps border widths down to whole device pixels. The 1.6px and 1.4px borders compute to 1px on a 1x screen (measured in headless Chromium; an emulated 2x screen reported 1px too, and a real 2x screen is not yet checked). Buttons, service cards and the nav action keep Figma's size by subtracting the declared border from the padding, so with a 1px border they are up to 1.2px smaller than Figma in each direction. Rules drawn as gradients (`--hc-rule-top`) are not snapped. See open question 15.
+- **Montagu Slab width.** With the optical size pinned at 144, "City services." measures 376.64px. That was the earlier "7 to 9% narrower" report. With the `opsz` axis loaded it is 410.28px. See "Fonts" in `CLAUDE.md`.
+
 ## Tokens
 
 Merged from `get_variable_defs` on all 20 page frames in the page map. Code tokens live in `src/styles/_tokens.scss`. Type classes live in `src/styles/_type.scss`.
@@ -96,7 +105,7 @@ Older project tokens are kept as aliases so existing styles keep working. Prefer
 | `--hc-color-yellow-observed` | `--hc-color-yellow`    |
 | `--hc-color-search-field`    | `--hc-color-off-white` |
 
-`--hc-color-brand` is **not** Figma's `surface/brand`. It holds brick. Its three uses need checking node by node in the component pass.
+`--hc-color-brand` is **not** Figma's `surface/brand`. It holds brick. **Verified** 2026-12-04: the Home welcome card (`174:24647` desktop, `252:18580` mobile) is `surface/brand` at 25%, so it now uses `--hc-color-surface-brand`. The nav bar (`_header.scss`) is brick, as verified above. The remaining use, `_callout.scss`, still needs checking against its node.
 
 These code tokens have no Figma variable. Each needs its value confirmed on the node that uses it, or a decision to keep it as a deliberate difference:
 
@@ -136,6 +145,7 @@ Figma has no variables for these. They come from node properties. **Verified** s
 | ------------------------- | -------------------------------------- | ---------------------------- |
 | Radius 4                  | Nav bar                                | `--hc-radius-nav`            |
 | Radius 47                 | Buttons                                | `--hc-radius-cta`            |
+| Radius 22                 | Compact buttons (`158:4523`, `187:5319`) | `--hc-radius-cta`. At 34px tall both draw the same pill |
 | Radius 16                 | Nav "Pay a utility bill"               | raw                          |
 | Radius 29                 | Search field                           | raw                          |
 | Radius 30                 | Search submit                          | raw                          |
@@ -208,6 +218,13 @@ Text in Figma that is not backed by a text style. Take values from the node. **V
 | Search field placeholder       | `158:3661`              | Inter 700, 16, normal, `color/stone`. Matches `.hc-search-input` except the color |
 | Mobile nav wordmark            | `252:17704`             | FOSS Modern 700, 24, normal, `-0.02em`             |
 | Nav "Search" link, active page | `I238:13423;158:3593`   | FOSS Modern 700, 16, normal, `-0.02em`, underlined |
+| Home hero page numbers         | `183:29687`             | Montagu Slab 500, 16, normal. The rule under each is a zero-height line, so its 1.6px stroke straddles the bottom edge. The "Why Helper?" numbers (`158:3760`) use Label 16 (1.2) with a 1.6px-tall rule |
+
+Text boxes with their own width. **Verified:**
+
+| Text           | Node                                  | Width                                                    |
+| -------------- | ------------------------------------- | -------------------------------------------------------- |
+| Home statement | `183:29705` desktop, `252:19577` mobile | 1104.95 desktop, 347.1 mobile (22.95 from each edge), not the 1108 and 353 columns. `.statement` in `_statement.scss` |
 
 ## Deliberate differences from Figma
 
@@ -267,3 +284,9 @@ Do not resolve an **Open** item in code. Ask.
 7. **Home alert contrast. Resolved 2026-12-04. Ask the designer.** In Figma the alert's text and buttons are `color/paper` on `color/orange`, which is 3.32:1. That passes for the 24px title (large text needs 3:1) but is below the 4.5:1 AA minimum for the 14px text and the 14px button labels. **Answer:** depart from Figma. The alert has its own background token, `--hc-color-alert-orange`, and the global orange is unchanged. Recorded as row 20 under [Deliberate differences from Figma](#deliberate-differences-from-figma). The designer should be told, and may prefer a different fix.
 8. **Photo card contrast. Open: ask the designer.** Rows 5 and 7 match Figma, and that leaves the inactive photo-card text below AA over light photos: 1.5:1 over a white photo, where 4.5:1 is needed. It is a known exception to the standing rule, chosen by eye by the owner. The fallback, if the designer has no better answer, is the previous 80% backing (4.8:1 over a white photo). Don't change the cards until this is resolved, and don't use it as a precedent.
 9. **Image heroes on Services and Government. Resolved 2026-12-04.** They kept the Figma proportion (`aspect-ratio: 1728 / 1051.64` on desktop, `min-height: 794px` on mobile) while the Home hero followed rule 10. **Answer:** rule 10 applies to every image hero, not only Home. Each is at least 100svh tall, with the nav overlaying the top and the hero content anchored to the bottom edges. Built in `_pageHero.scss`.
+10. **Home, News section. Open: owner.** The section is in Figma (`183:29799`, `252:19582`) and does not render on the site. The three seeded news documents have no `date`, and `HOME_PAGE_QUERY` only takes news with a date. Figma shows no dates, so the seed leaves them empty. Either the items get dates in the Studio, or the query stops requiring one. Measured on 2026-12-04 with the filter relaxed locally: the section matches Figma.
+11. **"All city services" button. Open: ask the designer.** On Home it is a detached frame (`183:29797` desktop, `252:19655` mobile) 37.2 tall, with its border outside the padding. The Compact button component used everywhere else (`158:4523`, `187:5319`) is 34 tall. The site uses the component, 34.
+12. **Mobile service cards. Open: ask the designer.** The first card is an instance (`272:5892`) 92.2 tall with a 6px gap. The other five (`252:19621` and after) are 90.2 tall with a 4px gap. The site uses 6px for all six.
+13. **Home alert height. Open: ask the designer.** On desktop the alert (`252:17246`) is fixed at 230 tall. Its content needs 227. The site hugs the content, so an alert with other copy or no buttons still fits.
+14. **Photo cards, rules. Open: ask the designer, with question 8.** On inactive cards Figma also draws the two rules at 50% (`I183:29750;183:29316`). The site keeps them at full strength. Leave the cards alone until question 8 is answered.
+15. **Border weight. Open: owner.** Figma's 1.6px and 1.4px borders render as 1px in Chrome on a 1x screen, so buttons, service cards and the nav "Pay a utility bill" action look lighter than Figma and measure up to 1.2px smaller. Matching Figma at 1x means drawing those outlines another way in the shared button and card styles, which touches every page. Not changed in the Home pass.
