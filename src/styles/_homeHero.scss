@@ -32,7 +32,7 @@
     --ink-reverse: var(--hc-color-mark);
     border-radius: var(--hc-radius-overlay);
     color: var(--ink);
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(var(--hc-photo-backdrop-blur));
     :focus-visible {
         outline-color: var(--ink);
     }

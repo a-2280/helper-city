@@ -47,7 +47,7 @@
 .page-hero--plain {
     text-align: center;
     .page-hero-copy {
-        padding: 180px var(--hc-space-30) 0;
+        padding: var(--hc-space-180) var(--hc-space-30) 0;
         @media (max-width: 768px) {
             padding: 120px var(--hc-space-20) 0;
         }

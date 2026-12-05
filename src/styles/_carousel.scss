@@ -15,7 +15,7 @@
 
 .carousel-arrow {
     border-radius: 50%;
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(var(--hc-photo-backdrop-blur));
 }
 
 .carousel-page {

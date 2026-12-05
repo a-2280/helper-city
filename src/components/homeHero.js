@@ -21,7 +21,7 @@ export default function HomeHero({ title, description, slides = [], alert, welco
                 {alert?.title && (
                     <HomeAlert key={alertId} id={alertId} tone={alert.tone ?? 'red'}>
                         <div className='flex flex-col gap-10'>
-                            <p id='home-alert-title' className='home-alert-title'>{alert.title}</p>
+                            <p id='home-alert-title' className='home-alert-title hc-title-24'>{alert.title}</p>
                             {alert.text && <p className='home-alert-text hc-small'>{alert.text}</p>}
                         </div>
                         <Actions actions={alert.actions} />

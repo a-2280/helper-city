@@ -73,9 +73,9 @@
 }
 
 .link-card--service {
-    padding: var(--hc-space-30);
-    border: var(--hc-rule-width) solid var(--hc-color-rule);
+    padding: calc(var(--hc-space-30) + var(--hc-rule-width));
     border-radius: var(--hc-radius-card);
+    box-shadow: inset 0 0 0 var(--hc-rule-width) var(--hc-color-rule);
     text-align: center;
     .link-card-body {
         display: flex;
@@ -100,6 +100,6 @@
         letter-spacing: 0.01em;
     }
     @media (max-width: 768px) {
-        padding: var(--hc-space-24);
+        padding: calc(var(--hc-space-24) + var(--hc-rule-width));
     }
 }

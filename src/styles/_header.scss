@@ -18,7 +18,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    padding: 3px var(--hc-space-14);
+    padding: var(--hc-space-3) var(--hc-space-14);
     border-radius: var(--hc-radius-nav);
     background: var(--hc-color-brand);
     backdrop-filter: blur(var(--hc-photo-backdrop-blur));
@@ -31,9 +31,6 @@
 
 .header-wordmark {
     justify-self: start;
-    font-size: 30px;
-    line-height: normal;
-    letter-spacing: -0.03em;
     @media (max-width: 1000px) {
         font-size: 24px;
         letter-spacing: -0.02em;
@@ -102,9 +99,9 @@
 
 .header-pay {
     display: inline-block;
-    padding: calc(var(--hc-space-6) - var(--hc-rule-width)) calc(var(--hc-space-12) - var(--hc-rule-width)) calc(8px - var(--hc-rule-width));
-    border: var(--hc-rule-width) solid var(--hc-color-surface);
+    padding: var(--hc-space-6) var(--hc-space-12) 8px;
     border-radius: 16px;
+    box-shadow: inset 0 0 0 var(--hc-rule-width) var(--hc-color-surface);
     @media (max-width: 1000px) {
         display: block;
         margin-top: var(--hc-space-90);

@@ -45,6 +45,15 @@ body {
     outline-offset: 4px;
 }
 
+@media (forced-colors: active) {
+    .button,
+    .link-card--service,
+    .header-pay,
+    .callout-action {
+        border: 1px solid;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -240,7 +249,7 @@ body {
 }
 
 .gap-180 {
-    gap: 180px;
+    gap: var(--hc-space-180);
 }
 
 .pt-20 {
@@ -263,7 +272,7 @@ body {
 }
 
 .pb-180 {
-    padding-bottom: 180px;
+    padding-bottom: var(--hc-space-180);
 }
 
 .my-n90 {

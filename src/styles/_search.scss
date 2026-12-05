@@ -16,7 +16,7 @@
 
 .search-submit {
     align-self: center;
-    padding: calc(17px - var(--border)) calc(22px - var(--border));
+    padding: 17px 22px;
     border-radius: 30px;
     @media (max-width: 768px) {
         align-self: stretch;
