@@ -44,7 +44,7 @@ export default async function homePage(img) {
                 title: 'Volunteer Firefighters',
                 text: 'A small city along the river in Carbon County, Utah.',
                 tone: 'red',
-                actions: keyed([external('Apply')]),
+                actions: keyed([link('page-jobs-and-volunteering', 'Read More'), external('Apply')]),
             },
             statement: 'Explore historic Main Street, local art, and the outdoors. There’s a lot to love about life here.',
             gallery: keyed(await Promise.all(gallery.map(([file, alt]) => img(file, alt)))),

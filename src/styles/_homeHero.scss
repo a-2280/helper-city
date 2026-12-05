@@ -4,10 +4,8 @@
     position: relative;
     isolation: isolate;
     justify-content: flex-end;
-    aspect-ratio: 1728 / 1051.64;
+    min-height: 100svh;
     @media (max-width: 768px) {
-        aspect-ratio: auto;
-        min-height: 794px;
         &::before {
             content: '';
             position: absolute;
@@ -50,7 +48,8 @@
 }
 
 .home-welcome-art {
-    flex: 0 0 184px;
+    flex: none;
+    width: 184px;
     padding: calc((184px - 167.07px) / 2);
     border-radius: var(--hc-radius-card);
     background: var(--hc-color-surface);

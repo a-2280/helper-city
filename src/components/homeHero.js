@@ -1,12 +1,13 @@
 import Carousel from './carousel'
-import CmsLink from './cmsLink'
+import CmsLink, { linkHref } from './cmsLink'
 import SanityImage from './sanityImage'
 
 function Actions({ actions = [] }) {
-    if (!actions.length) return null
+    const links = actions.filter(linkHref)
+    if (!links.length) return null
     return (
         <div className='flex flex-wrap gap-10 m-gap-6'>
-            {actions.map((action, index) => <CmsLink key={action._key} link={action} className={`button button--compact button--${index ? 'outline' : 'fill'} hc-button hc-button--compact hit-area`} />)}
+            {links.map((action, index) => <CmsLink key={action._key} link={action} className={`button button--compact button--${index ? 'outline' : 'fill'} hc-button hc-button--compact hit-area`} />)}
         </div>
     )
 }

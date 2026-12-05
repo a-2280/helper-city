@@ -2,13 +2,11 @@
 
 .home-alert {
     max-width: 257px;
-    min-height: 230px;
     gap: 36px;
     padding: var(--hc-space-30);
     background: var(--hc-color-notice);
     @media (max-width: 768px) {
         max-width: 233px;
-        min-height: 0;
         padding: var(--hc-space-20);
     }
 }
