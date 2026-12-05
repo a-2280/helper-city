@@ -1,6 +1,7 @@
 /*---- ## Home Alert Styling ----*/
 
 .home-alert {
+    position: relative;
     max-width: 257px;
     gap: 36px;
     padding: var(--hc-space-30);
@@ -21,9 +22,24 @@
     font: 400 24px/1.1 var(--hc-font-editorial);
     letter-spacing: -0.04em;
     @media (max-width: 768px) {
+        padding-right: var(--hc-space-20);
         font-weight: 500;
         font-size: 20px;
         letter-spacing: -0.02em;
+    }
+}
+
+.home-alert-close {
+    position: absolute;
+    top: var(--hc-space-10);
+    right: 7.5px;
+    border-radius: 50%;
+    rect {
+        fill: var(--hc-color-surface-brand);
+        fill-opacity: 0.25;
+    }
+    @media (max-width: 768px) {
+        right: 10.5px;
     }
 }
 

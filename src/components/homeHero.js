@@ -1,5 +1,6 @@
 import Carousel from './carousel'
 import CmsLink, { linkHref } from './cmsLink'
+import HomeAlert from './homeAlert'
 import SanityImage from './sanityImage'
 
 function Actions({ actions = [] }) {
@@ -13,17 +14,18 @@ function Actions({ actions = [] }) {
 }
 
 export default function HomeHero({ title, description, slides = [], alert, welcome }) {
+    const alertId = [alert?.title, alert?.text].join('|')
     return (
         <section className='home-hero flex flex-col'>
             <div className='home-hero-cards flex flex-col gap-15 m-gap-14'>
                 {alert?.title && (
-                    <aside className={`home-card home-alert home-alert--${alert.tone ?? 'red'} flex flex-col`} aria-labelledby='home-alert-title'>
+                    <HomeAlert key={alertId} id={alertId} tone={alert.tone ?? 'red'}>
                         <div className='flex flex-col gap-10'>
                             <p id='home-alert-title' className='home-alert-title'>{alert.title}</p>
                             {alert.text && <p className='home-alert-text hc-small'>{alert.text}</p>}
                         </div>
                         <Actions actions={alert.actions} />
-                    </aside>
+                    </HomeAlert>
                 )}
                 <div className='home-card home-welcome flex gap-20'>
                     {welcome?.image?.asset && (
