@@ -2,11 +2,13 @@
 
 import Image from 'next/image'
 import { Children, useState } from 'react'
-import { A11y, Keyboard, Navigation, Pagination } from 'swiper/modules'
+import { A11y, EffectFade, Keyboard, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
+import 'swiper/css/effect-fade'
 
-const modules = typeof window === 'undefined' ? [] : [Navigation, Pagination, Keyboard, A11y]
+const modules = typeof window === 'undefined' ? [] : [Navigation, Pagination, Keyboard, A11y, EffectFade]
+const fadeEffect = { crossFade: true }
 const keyboard = { enabled: false, onlyInViewport: false, pageUpDown: false }
 const arrowLabels = { left: 'Previous image', right: 'Next image' }
 const a11y = { itemRoleDescriptionMessage: 'slide', slideLabelMessage: '{{index}} of {{slidesLength}}', prevSlideMessage: arrowLabels.left, nextSlideMessage: arrowLabels.right }
@@ -39,6 +41,9 @@ export default function Carousel({ label, className = '', pagination, captions, 
         <section className={`carousel ${className}`} aria-roledescription='carousel' aria-label={label} onFocus={() => swiper?.keyboard.enable()} onBlur={() => swiper?.keyboard.disable()}>
             <Swiper
                 modules={modules}
+                effect='fade'
+                fadeEffect={fadeEffect}
+                speed={650}
                 loop={many}
                 a11y={a11y}
                 keyboard={keyboard}

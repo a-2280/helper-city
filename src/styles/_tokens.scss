@@ -29,7 +29,7 @@
     --hc-color-alert-yellow: #ffc146;
     --hc-color-inverse-rule: #fffcf780;
     --hc-font-editorial: "Montagu Slab", serif;
-    --hc-font-body: "FOSS Modern", sans-serif;
+    --hc-font-body: var(--font-foss-modern), sans-serif;
     --hc-font-utility: "Inter", sans-serif;
 }
 

@@ -1,4 +1,5 @@
 import { Inter, Montagu_Slab } from 'next/font/google'
+import localFont from 'next/font/local'
 
 import Footer from '@/components/footer'
 import Header from '@/components/header'
@@ -11,6 +12,7 @@ import '@/styles/site.scss'
 
 const montagu = Montagu_Slab({ subsets: ['latin'], axes: ['opsz'], variable: '--font-montagu-slab' })
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const fossModern = localFont({ src: '../../fonts/FOSS MODERN/FOSS-Modern-Bold.woff2', weight: '700', style: 'normal', variable: '--font-foss-modern' })
 const settingsTags = ['siteSettings', ...LINKABLE_TYPES]
 
 export async function generateMetadata() {
@@ -22,7 +24,7 @@ export async function generateMetadata() {
 export default async function SiteLayout({ children }) {
     const settings = await sanityFetch(SITE_SETTINGS_QUERY, settingsTags)
     return (
-        <html lang='en' className={`${montagu.variable} ${inter.variable}`}>
+        <html lang='en' className={`${montagu.variable} ${inter.variable} ${fossModern.variable}`}>
             <body>
                 <SmoothScroll />
                 <Reveal />

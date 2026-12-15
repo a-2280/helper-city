@@ -2,6 +2,8 @@
 
 .carousel--why {
     .carousel-image {
+        width: 100%;
+        max-height: calc(100svh - var(--hc-space-60));
         aspect-ratio: 1668 / 860;
         @media (max-width: 768px) {
             aspect-ratio: 353 / 249.6;

@@ -1,11 +1,12 @@
 /*---- ## Gallery Styling ----*/
 
 .carousel--gallery {
+    --gallery-cap: calc((100svh - var(--hc-space-60)) * 1104.95 / 690.6);
     .swiper-slide {
-        width: calc((1104.95 + 160) / 1728 * 100%);
+        width: min((1104.95 + 160) / 1728 * 100%, var(--gallery-cap) + 160 / 1728 * 100%);
         padding: 0 calc(80 / 1728 * 100%);
         @media (max-width: 768px) {
-            width: calc(295.54 / 393 * 100% + var(--hc-space-30));
+            width: calc(min(295.54 / 393 * 100%, var(--gallery-cap)) + var(--hc-space-30));
             padding: 0 calc(var(--hc-space-30) / 2);
         }
     }
@@ -26,7 +27,7 @@
     }
     .carousel-controls {
         position: absolute;
-        inset: 0 max(var(--hc-gutter-desktop), (100% - var(--hc-container-wide)) / 2);
+        inset: 0 var(--hc-gutter-desktop);
         justify-content: space-between;
         pointer-events: none;
         @media (max-width: 768px) {
