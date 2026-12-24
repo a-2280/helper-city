@@ -2,6 +2,7 @@ import CardImageSection from '@/components/cardImageSection'
 import ContactCta from '@/components/contactCta'
 import LinkListSection from '@/components/linkListSection'
 import PageHero from '@/components/pageHero'
+import Reveal from '@/components/reveal'
 import { sanityFetch } from '@/sanity/lib/fetch'
 import { seoMetadata } from '@/sanity/lib/metadata'
 import { COMMUNITY_PAGE_QUERY } from '@/sanity/lib/queries'
@@ -27,6 +28,7 @@ export default async function CommunityPage() {
                 <LinkListSection {...page.gettingToKnow} />
             </div>
             <ContactCta {...page.contactCta} />
+            <Reveal />
         </>
     )
 }

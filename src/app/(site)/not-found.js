@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import ContactCta from '@/components/contactCta'
+import Reveal from '@/components/reveal'
 import { sanityFetch } from '@/sanity/lib/fetch'
 import { SITE_SETTINGS_QUERY } from '@/sanity/lib/queries'
 import { LINKABLE_TYPES } from '@/sanity/schemaTypes/constants'
@@ -18,6 +19,7 @@ export default async function NotFound() {
                 </div>
             </section>
             <ContactCta {...settings?.contactCta} phone={settings?.contact?.phone} />
+            <Reveal />
         </>
     )
 }

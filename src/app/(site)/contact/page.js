@@ -3,6 +3,7 @@ import CityHallCard from '@/components/cityHallCard'
 import ContactCta from '@/components/contactCta'
 import LinkListSection from '@/components/linkListSection'
 import PageHero from '@/components/pageHero'
+import Reveal from '@/components/reveal'
 import { sanityFetch } from '@/sanity/lib/fetch'
 import { seoMetadata } from '@/sanity/lib/metadata'
 import { CONTACT_PAGE_QUERY } from '@/sanity/lib/queries'
@@ -29,6 +30,7 @@ export default async function ContactPage() {
             <div className='my-n90'>
                 <ContactCta {...page.contactCta} />
             </div>
+            <Reveal />
         </>
     )
 }

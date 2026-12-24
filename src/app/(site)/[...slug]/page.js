@@ -1,6 +1,7 @@
 import BlockContent from '@/components/blockContent'
 import ContactCta from '@/components/contactCta'
 import LinkListSection from '@/components/linkListSection'
+import Reveal from '@/components/reveal'
 import SplitHero from '@/components/splitHero'
 import { sanityFetch } from '@/sanity/lib/fetch'
 import { seoMetadata } from '@/sanity/lib/metadata'
@@ -31,6 +32,7 @@ export default async function DetailPage({ params }) {
             <BlockContent value={page.body} />
             <LinkListSection {...page.links} />
             <ContactCta {...page.contactCta} />
+            <Reveal />
         </>
     )
 }

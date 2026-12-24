@@ -1,5 +1,6 @@
 import ContactCta from '@/components/contactCta'
 import PageHero from '@/components/pageHero'
+import Reveal from '@/components/reveal'
 import SearchForm from '@/components/searchForm'
 import SearchResults from '@/components/searchResults'
 import { sanityFetch } from '@/sanity/lib/fetch'
@@ -30,6 +31,7 @@ export default async function SearchPage({ searchParams }) {
             </div>
             <SearchResults results={page.results} q={q} section={section} />
             <ContactCta {...page.contactCta} />
+            <Reveal />
         </>
     )
 }

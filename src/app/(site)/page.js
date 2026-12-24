@@ -3,6 +3,7 @@ import ContactCta from '@/components/contactCta'
 import Gallery from '@/components/gallery'
 import HomeHero from '@/components/homeHero'
 import NewsSection from '@/components/newsSection'
+import Reveal from '@/components/reveal'
 import ServicesSection from '@/components/servicesSection'
 import Statement from '@/components/statement'
 import WhyHelper from '@/components/whyHelper'
@@ -33,6 +34,7 @@ export default async function HomePage() {
             <ServicesSection {...page.services} />
             <CardImageSection {...page.explore} small />
             <ContactCta {...page.contactCta} />
+            <Reveal />
         </>
     )
 }

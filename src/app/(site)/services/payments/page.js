@@ -1,6 +1,7 @@
 import ContactCta from '@/components/contactCta'
 import PageHero from '@/components/pageHero'
 import PaymentOptions from '@/components/paymentOptions'
+import Reveal from '@/components/reveal'
 import { sanityFetch } from '@/sanity/lib/fetch'
 import { seoMetadata } from '@/sanity/lib/metadata'
 import { PAYMENTS_PAGE_QUERY } from '@/sanity/lib/queries'
@@ -24,6 +25,7 @@ export default async function PaymentsPage() {
             <div className='my-n90'>
                 <ContactCta {...page.contactCta} />
             </div>
+            <Reveal />
         </>
     )
 }

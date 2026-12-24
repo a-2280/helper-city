@@ -2,6 +2,7 @@ import CardImageSection from '@/components/cardImageSection'
 import ContactCta from '@/components/contactCta'
 import LinkListSection from '@/components/linkListSection'
 import PageHero from '@/components/pageHero'
+import Reveal from '@/components/reveal'
 import TileSection from '@/components/tileSection'
 import { sanityFetch } from '@/sanity/lib/fetch'
 import { seoMetadata } from '@/sanity/lib/metadata'
@@ -26,6 +27,7 @@ export default async function ServicesPage() {
             <CardImageSection {...page.property} />
             <LinkListSection {...page.assistance} />
             <ContactCta {...page.contactCta} />
+            <Reveal />
         </>
     )
 }

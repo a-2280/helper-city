@@ -3,7 +3,6 @@ import localFont from 'next/font/local'
 
 import Footer from '@/components/footer'
 import Header from '@/components/header'
-import Reveal from '@/components/reveal'
 import SmoothScroll from '@/components/smoothScroll'
 import { sanityFetch } from '@/sanity/lib/fetch'
 import { SITE_SETTINGS_QUERY } from '@/sanity/lib/queries'
@@ -27,7 +26,6 @@ export default async function SiteLayout({ children }) {
         <html lang='en' className={`${montagu.variable} ${inter.variable} ${fossModern.variable}`}>
             <body>
                 <SmoothScroll />
-                <Reveal />
                 <a href='#main' className='skip-link hc-button'>Skip to content</a>
                 <Header {...settings} />
                 <main id='main' className='pb-180 m-pb-120'>{children}</main>
