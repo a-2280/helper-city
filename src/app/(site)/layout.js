@@ -11,7 +11,17 @@ import '@/styles/site.scss'
 
 const montagu = Montagu_Slab({ subsets: ['latin'], axes: ['opsz'], variable: '--font-montagu-slab' })
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const fossModern = localFont({ src: '../../fonts/FOSS MODERN/FOSS-Modern-Bold.woff2', weight: '700', style: 'normal', variable: '--font-foss-modern' })
+const fossModern = localFont({
+    src: '../../fonts/FOSS MODERN/FOSS-Modern-Bold.woff2',
+    weight: '700',
+    style: 'normal',
+    variable: '--font-foss-modern',
+    declarations: [
+        { prop: 'ascent-override', value: '101%' },
+        { prop: 'descent-override', value: '19%' },
+        { prop: 'line-gap-override', value: '0%' },
+    ],
+})
 const settingsTags = ['siteSettings', ...LINKABLE_TYPES]
 
 export async function generateMetadata() {
