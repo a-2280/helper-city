@@ -12,6 +12,8 @@ import NotFound, { metadata as notFoundMetadata } from '../not-found'
 
 const tags = ['siteSettings', ...LINKABLE_TYPES]
 
+export const instant = false
+
 export async function generateStaticParams() {
     return sanityFetch(DETAIL_PATHS_QUERY, ['page', 'service'])
 }
